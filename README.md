@@ -1,21 +1,82 @@
-# Rohita Muthu — Cosmic Portfolio
+# Rohita Muthu | Developer Portfolio
 
-Hi, I'm **Rohita Muthu**, a B.Tech Artificial Intelligence and Machine Learning undergraduate at **Rajalakshmi Engineering College, Chennai** (graduating in 2028). I'm interested in backend engineering, machine learning, LLM engineering, retrieval-augmented generation (RAG), and applied AI systems—focused on building intelligent systems and reliable software.
+An interactive personal portfolio showcasing my journey as an AI & ML undergraduate, software developer, and aspiring AI engineer.
 
-This repository contains my interactive, astrophotography-inspired personal portfolio built with **React** and **Vite**.
+Live repository: https://github.com/rohitam26/rohita-muthu-portfolio
 
-## Features
+## About Me
 
-- **Big Bang Opening Sequence:** Restrained deep-space canvas sequence transitioning smoothly into the interactive star chart, with **Skip Intro**, `sessionStorage` persistence, and `prefers-reduced-motion` support.
-- **Deep-Field Astronomical Canvas:** Procedural multi-depth spectral starfield, distant spiral and elliptical galaxies, interstellar dust formations, diffraction-spike foreground stars, and optical pointer/camera parallax.
-- **Star-Based Navigation:** Seven interactive celestial destinations (`01 About Me`, `02 Education`, `03 Skills`, `04 Projects`, `05 Experience`, `06 Achievements`, `07 Contact`) with hover previews, camera slew transitions, illuminated constellation vectors, keyboard navigation, and accessible slide-over dossiers.
+- **Degree:** B.Tech Artificial Intelligence and Machine Learning student
+- **Institution:** Rajalakshmi Engineering College, Chennai
+- **Expected Graduation:** 2028
+- **Interests:** Machine learning, LLM engineering, backend systems, and intelligent applications
 
-## Tech Stack
+## Technology Stack
 
-- React 19
-- Vite 8
-- HTML5 Canvas & CSS3
-- Oxlint
+### Frontend
+- **Practical experience:** React, Vite, JavaScript (ES6+), JSX, CSS3, HTML5, HTML5 Canvas API
+
+### AI & Machine Learning
+- **Practical & project experience:** Python, Machine learning, Natural language processing (text classification), RAG and document intelligence *(actively exploring in ongoing work)*
+- **Coursework & lab familiarity:** Scikit-learn, PyTorch, Deep learning
+
+### Backend & Engineering
+- **Practical experience:** FastAPI, REST APIs, PostgreSQL, RabbitMQ, Docker, Pytest, Git and GitHub
+
+## Featured Projects
+
+### [Evidence-Grounded Document Intelligence](https://github.com/rohitam26/evidence-grounded-document-intelligence) *(In Progress)*
+An ongoing document intelligence project exploring OCR, hybrid retrieval-augmented generation, semantic search, reranking, and tool-using AI agents.
+
+### [StockGuard](https://github.com/rohitam26/stockguard)
+A distributed inventory and reservation system built around FastAPI, PostgreSQL, atomic reservations, transactional outbox, Saga orchestration, and RabbitMQ.
+
+### [Adaptive Learning and Predictive Intelligence Platform](https://github.com/rohitam26/adaptive-learning-predictive-intelligence)
+A machine learning internship project involving predictive intelligence, personalized learning, and model-driven insights.
+
+### [WorkloadLens](https://github.com/rohitam26/UC-05_automation-workload)
+A multi-tenant SaaS application developed for workload analysis and automation.
+
+## Portfolio Architecture
+
+- **Big Bang Opening Sequence:** Restrained deep-space canvas animation introducing the cosmic environment, with **Skip Intro**, `sessionStorage` persistence, and `prefers-reduced-motion` support.
+- **Deep-Field Astronomical Canvas:** Multi-depth spectral starfield, procedural spiral and elliptical galaxies, interstellar dust lanes, diffraction-spike stars, and camera/pointer parallax with automatic pausing when hidden or during the intro.
+- **Star-Based Navigation:** Seven interactive celestial destinations (`01 About Me`, `02 Education`, `03 Skills`, `04 Projects`, `05 Experience`, `06 Achievements`, `07 Contact`) with hover previews, camera slew focus, illuminated constellation vectors, keyboard navigation, and slide-over dossiers.
+
+## Project Structure
+
+```text
+├── public/
+│   ├── favicon.svg
+│   ├── icons.svg
+│   └── images/
+│       └── rohita.webp
+├── src/
+│   ├── components/
+│   │   ├── panels/
+│   │   │   ├── AboutEducationPanels.jsx
+│   │   │   ├── AchievementsPanel.jsx
+│   │   │   ├── ContactPanel.jsx
+│   │   │   ├── ExperiencePanel.jsx
+│   │   │   ├── ProjectsPanel.jsx
+│   │   │   └── SkillsPanel.jsx
+│   │   ├── BigBangIntro.jsx
+│   │   ├── CosmicCanvas.jsx
+│   │   ├── PortraitCore.jsx
+│   │   ├── SectionPanel.jsx
+│   │   └── StarMap.jsx
+│   ├── data/
+│   │   └── universeData.js
+│   ├── App.css
+│   ├── App.jsx
+│   └── main.jsx
+├── .gitignore
+├── .oxlintrc.json
+├── index.html
+├── package.json
+├── package-lock.json
+└── vite.config.js
+```
 
 ## Getting Started
 
@@ -31,28 +92,13 @@ npm run lint
 
 # Build for production
 npm run build
+
+# Preview the production build locally
+npm run preview
 ```
 
-## Project Structure
+## Contact
 
-```text
-├── public/
-│   └── images/
-│       └── rohita.webp
-├── src/
-│   ├── components/
-│   │   ├── panels/
-│   │   ├── BigBangIntro.jsx
-│   │   ├── CosmicCanvas.jsx
-│   │   ├── PortraitCore.jsx
-│   │   ├── SectionPanel.jsx
-│   │   └── StarMap.jsx
-│   ├── data/
-│   │   └── universeData.js
-│   ├── App.css
-│   ├── App.jsx
-│   └── main.jsx
-├── index.html
-├── package.json
-└── vite.config.js
-```
+- **Email:** rohitam256@gmail.com
+- **GitHub:** https://github.com/rohitam26
+- **LinkedIn:** https://linkedin.com/in/rohita-muthu-a67b0332a
