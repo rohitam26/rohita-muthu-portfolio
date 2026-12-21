@@ -6,7 +6,6 @@ export const IDENTITY = {
   displayTitle: 'ROHITA MUTHU',
   initials: 'RM',
   portraitSrc: '/images/rohita.webp',
-  portraitFallbackSrc: '/images/rohita.webp.jpeg',
   role: 'B.Tech AI & ML Undergraduate',
   location: 'Chennai, Tamil Nadu, India',
   graduationYear: '2028',

@@ -136,10 +136,7 @@ export default function StarMap({
 
       {/* Natural Portrait Integration at Center */}
       <div className="core-anchor">
-        <PortraitCore
-          hasActiveSelection={Boolean(selectedStarId)}
-          onCenterClick={() => onSelectStar('about')}
-        />
+        <PortraitCore onCenterClick={() => onSelectStar('about')} />
       </div>
 
       {/* Interactive 7-Star Navigation Destinations */}
@@ -147,7 +144,6 @@ export default function StarMap({
         <ul className="celestial-star-list">
           {STARS.map((star, index) => {
             const isActive = selectedStarId === star.id
-            const isHovered = hoveredStarId === star.id
             const isExplored = exploredIds.includes(star.id)
             const alignLeft = star.x > 55
 
@@ -167,10 +163,8 @@ export default function StarMap({
                   }}
                   type="button"
                   className={`celestial-star-btn ${isActive ? 'is-active' : ''} ${
-                    isHovered ? 'is-hovered' : ''
-                  } ${isExplored ? 'is-explored' : ''} ${
-                    alignLeft ? 'label-left' : ''
-                  }`}
+                    isExplored ? 'is-explored' : ''
+                  } ${alignLeft ? 'label-left' : ''}`}
                   aria-pressed={isActive}
                   aria-label={`${star.code} ${star.label}: ${star.description}`}
                   onClick={() => handleStarActivate(star.id)}

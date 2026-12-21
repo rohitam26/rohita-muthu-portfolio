@@ -1,17 +1,11 @@
 import { useState } from 'react'
 import { IDENTITY } from '../data/universeData.js'
 
-export default function PortraitCore({ hasActiveSelection, onCenterClick }) {
-  const [srcIndex, setSrcIndex] = useState(0)
-  const sources = [IDENTITY.portraitSrc, IDENTITY.portraitFallbackSrc]
-  const activeSrc = sources[srcIndex] || null
-
-  const handleImageError = () => {
-    setSrcIndex((prev) => prev + 1)
-  }
+export default function PortraitCore({ onCenterClick }) {
+  const [imageUnavailable, setImageUnavailable] = useState(false)
 
   return (
-    <div className={`portrait-core ${hasActiveSelection ? 'is-receded' : ''}`}>
+    <div className="portrait-core">
       <div className="portrait-atmosphere" aria-hidden="true" />
 
       <button
@@ -22,15 +16,15 @@ export default function PortraitCore({ hasActiveSelection, onCenterClick }) {
       >
         <span className="astrometric-ticks" aria-hidden="true" />
 
-        {activeSrc ? (
+        {!imageUnavailable ? (
           <img
-            src={activeSrc}
+            src={IDENTITY.portraitSrc}
             alt={`Portrait of ${IDENTITY.name}`}
             className="portrait-img"
             width="212"
             height="212"
             fetchPriority="high"
-            onError={handleImageError}
+            onError={() => setImageUnavailable(true)}
           />
         ) : (
           <span className="portrait-monogram" aria-hidden="true">

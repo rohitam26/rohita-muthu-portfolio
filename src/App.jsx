@@ -96,13 +96,13 @@ export default function App() {
     STARS.find((s) => s.id === (selectedStarId || hoveredStarId)) || null
 
   return (
-    <div className={`observatory-shell ${panelOpen ? 'has-dossier-open' : ''}`}>
+    <div className="observatory-shell">
       <a href="#universe-main" className="skip-link">
         Skip to celestial chart
       </a>
 
       {/* Deep-Field Astrophotography Canvas */}
-      <CosmicCanvas focusTarget={cameraTarget} />
+      <CosmicCanvas focusTarget={cameraTarget} isPaused={showIntro} />
 
       {/* Quiet Editorial Top Bar */}
       <header className="top-bar">

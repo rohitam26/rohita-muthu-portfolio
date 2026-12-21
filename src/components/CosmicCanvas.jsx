@@ -13,13 +13,20 @@ function createRng(seed) {
 // NASA / JWST-inspired astronomical environment:
 // offscreen pre-rendered deep-field backdrop (nebula dust clouds, dark lanes,
 // spiral & elliptical galaxies) + multi-depth blackbody starfield + parallax slew.
-export default function CosmicCanvas({ focusTarget = null }) {
+export default function CosmicCanvas({ focusTarget = null, isPaused = false }) {
   const canvasRef = useRef(null)
   const focusRef = useRef(focusTarget)
+  const pausedRef = useRef(isPaused)
+  const syncLoopRef = useRef(null)
 
   useEffect(() => {
     focusRef.current = focusTarget
   }, [focusTarget])
+
+  useEffect(() => {
+    pausedRef.current = isPaused
+    syncLoopRef.current?.()
+  }, [isPaused])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -315,11 +322,6 @@ export default function CosmicCanvas({ focusTarget = null }) {
       camera.targetPanY = 0
     }
 
-    resize()
-    window.addEventListener('resize', resize)
-    window.addEventListener('pointermove', handlePointerMove, { passive: true })
-    window.addEventListener('pointerleave', handlePointerLeave)
-
     const drawDiffractionStar = (x, y, radius, spikeLen, alpha, color) => {
       const halo = ctx.createRadialGradient(x, y, 0, x, y, spikeLen * 0.8)
       halo.addColorStop(0, `rgba(255, 252, 246, ${alpha * 0.5})`)
@@ -434,22 +436,54 @@ export default function CosmicCanvas({ focusTarget = null }) {
         drawDiffractionStar(sx, sy, bs.radius, bs.spikeLen, bs.alpha, bs.color)
       }
 
-      if (!prefersReducedMotion) {
+      if (!prefersReducedMotion && !pausedRef.current && !document.hidden) {
         rafId = window.requestAnimationFrame(render)
+      } else {
+        rafId = 0
       }
     }
 
-    if (prefersReducedMotion) {
-      render(0)
-    } else {
-      rafId = window.requestAnimationFrame(render)
+    const stopLoop = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId)
+        rafId = 0
+      }
     }
 
+    const syncAnimation = () => {
+      if (!prefersReducedMotion && !pausedRef.current && !document.hidden) {
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(render)
+        }
+      } else {
+        stopLoop()
+      }
+    }
+
+    const handleResize = () => {
+      resize()
+      if (!rafId) {
+        render(performance.now())
+      }
+    }
+
+    syncLoopRef.current = syncAnimation
+    resize()
+    render(performance.now())
+    syncAnimation()
+
+    window.addEventListener('resize', handleResize)
+    window.addEventListener('pointermove', handlePointerMove, { passive: true })
+    window.addEventListener('pointerleave', handlePointerLeave)
+    document.addEventListener('visibilitychange', syncAnimation)
+
     return () => {
-      window.cancelAnimationFrame(rafId)
-      window.removeEventListener('resize', resize)
+      stopLoop()
+      syncLoopRef.current = null
+      window.removeEventListener('resize', handleResize)
       window.removeEventListener('pointermove', handlePointerMove)
       window.removeEventListener('pointerleave', handlePointerLeave)
+      document.removeEventListener('visibilitychange', syncAnimation)
     }
   }, [])
 
