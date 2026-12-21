@@ -6,6 +6,12 @@ import StarBurstLayer from './StarBurstLayer.jsx'
 const CORE_X = 50
 const CORE_Y = 50
 
+// Natural luminous scale derived from apparent magnitude (lower mag = brighter star)
+function getStarScale(magnitude) {
+  const mag = Number(magnitude) || 1.2
+  return Number((1.28 - mag * 0.22).toFixed(2))
+}
+
 export default function StarMap({
   selectedStarId,
   panelOpen,
@@ -18,7 +24,8 @@ export default function StarMap({
   const [burst, setBurst] = useState(null)
 
   const buttonRefs = useRef([])
-  const pinpointRefs = useRef([])
+  const starOriginRefs = useRef([])
+  const coreAnchorRef = useRef(null)
   const touchOriginRef = useRef(null)
   const scrollDraggedRef = useRef(false)
   const igniteTimerRef = useRef(null)
@@ -37,8 +44,8 @@ export default function StarMap({
 
   const stageTransformStyle = activeStar
     ? {
-        '--focus-pan-x': `${(50 - activeStar.x) * 0.22}%`,
-        '--focus-pan-y': `${(46 - activeStar.y) * 0.16}%`,
+        '--focus-pan-x': `${(50 - activeStar.x) * 0.2}%`,
+        '--focus-pan-y': `${(46 - activeStar.y) * 0.14}%`,
       }
     : undefined
 
@@ -70,13 +77,17 @@ export default function StarMap({
       return
     }
 
-    const pinpoint = pinpointRefs.current[index]
-    if (pinpoint) {
-      const rect = pinpoint.getBoundingClientRect()
+    const starEl = starOriginRefs.current[index]
+    const coreEl = coreAnchorRef.current
+    if (starEl) {
+      const rect = starEl.getBoundingClientRect()
+      const coreRect = coreEl?.getBoundingClientRect()
       setBurst({
         id: Date.now(),
         x: rect.left + rect.width / 2,
         y: rect.top + rect.height / 2,
+        originX: coreRect ? coreRect.left + coreRect.width / 2 : undefined,
+        originY: coreRect ? coreRect.top + coreRect.height * 0.42 : undefined,
         tint: star.starTint,
       })
     }
@@ -87,7 +98,7 @@ export default function StarMap({
     setIgnitingStarId(star.id)
     igniteTimerRef.current = window.setTimeout(() => {
       setIgnitingStarId(null)
-    }, 480)
+    }, 520)
 
     onSelectStar(star.id)
   }
@@ -112,7 +123,7 @@ export default function StarMap({
       id="universe-main"
       style={stageTransformStyle}
     >
-      {/* Astronomical particle burst & expanding shockwave on star selection */}
+      {/* Astronomical particle burst, light trail & shockwave on star activation */}
       <StarBurstLayer burst={burst} />
 
       {/* Subtle astrometric constellation & connecting vector lines */}
@@ -171,7 +182,7 @@ export default function StarMap({
       </svg>
 
       {/* Natural Portrait Integration at Center */}
-      <div className="core-anchor">
+      <div ref={coreAnchorRef} className="core-anchor">
         <PortraitCore onCenterClick={() => onSelectStar('about')} />
       </div>
 
@@ -183,6 +194,7 @@ export default function StarMap({
             const isIgniting = ignitingStarId === star.id
             const isExplored = exploredIds.includes(star.id)
             const alignLeft = star.x > 55
+            const starScale = getStarScale(star.magnitude)
 
             return (
               <li
@@ -192,6 +204,8 @@ export default function StarMap({
                   '--star-x': `${star.x}%`,
                   '--star-y': `${star.y}%`,
                   '--star-tint': star.starTint,
+                  '--star-scale': starScale,
+                  '--twinkle-delay': `${index * -0.9}s`,
                 }}
               >
                 <button
@@ -215,16 +229,21 @@ export default function StarMap({
                   onFocus={() => setHover(star.id)}
                   onBlur={() => setHover(null)}
                 >
+                  {/* Layered telescope-inspired astronomical star */}
                   <span
                     ref={(el) => {
-                      pinpointRefs.current[index] = el
+                      starOriginRefs.current[index] = el
                     }}
-                    className="star-pinpoint"
+                    className="astronomical-star"
                     aria-hidden="true"
                   >
-                    <span className="reticle-ring" />
-                    <span className="pinpoint-halo" />
-                    <span className="pinpoint-core" />
+                    <span className="star-scatter" />
+                    <span className="star-corona" />
+                    <span className="star-dust-mote mote-1" />
+                    <span className="star-dust-mote mote-2" />
+                    <span className="star-dust-mote mote-3" />
+                    <span className="star-dust-mote mote-4" />
+                    <span className="star-nucleus" />
                   </span>
 
                   <span className="star-designation">

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { STARS } from '../data/universeData.js'
 import { AboutPanel, EducationPanel } from './panels/AboutEducationPanels.jsx'
 import AchievementsPanel from './panels/AchievementsPanel.jsx'
@@ -34,22 +34,52 @@ export default function SectionPanel({
   onClose,
   onSelectStar,
 }) {
+  const [isClosing, setIsClosing] = useState(false)
   const closeButtonRef = useRef(null)
+  const closeTimerRef = useRef(null)
+
   const activeIndex = STARS.findIndex((s) => s.id === activeStarId)
   const activeStar = activeIndex >= 0 ? STARS[activeIndex] : null
+
+  const triggerClose = useCallback(() => {
+    if (isClosing) return
+
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+
+    if (reducedMotion) {
+      onClose()
+      return
+    }
+
+    setIsClosing(true)
+    closeTimerRef.current = window.setTimeout(() => {
+      setIsClosing(false)
+      onClose()
+    }, 240)
+  }, [isClosing, onClose])
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) {
+        window.clearTimeout(closeTimerRef.current)
+      }
+    }
+  }, [])
 
   useEffect(() => {
     if (!isOpen || !activeStar) return undefined
 
     closeButtonRef.current?.focus()
 
-    // Lock background page scroll while right-side dossier is open
+    // Lock background scrolling while the observatory dossier is open
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
-        onClose()
+        triggerClose()
       }
     }
 
@@ -58,7 +88,7 @@ export default function SectionPanel({
       document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', handleKeyDown)
     }
-  }, [isOpen, activeStar, onClose])
+  }, [isOpen, activeStar, triggerClose])
 
   if (!isOpen || !activeStar) return null
 
@@ -67,15 +97,15 @@ export default function SectionPanel({
 
   return (
     <div
-      className="dossier-scrim"
+      className={`dossier-scrim ${isClosing ? 'is-closing' : ''}`}
       onClick={(event) => {
         if (event.target === event.currentTarget) {
-          onClose()
+          triggerClose()
         }
       }}
     >
       <section
-        className="observatory-dossier"
+        className={`observatory-dossier ${isClosing ? 'is-closing' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="dossier-heading"
@@ -89,13 +119,36 @@ export default function SectionPanel({
             <h2 id="dossier-heading" className="dossier-title">
               {activeStar.label}
             </h2>
+
+            {/* Subtle celestial destination sequence indicator */}
+            <nav
+              className="dossier-step-dots"
+              aria-label="Destination sequence"
+            >
+              {STARS.map((star) => {
+                const isCurrent = star.id === activeStar.id
+                return (
+                  <button
+                    key={star.id}
+                    type="button"
+                    className={`step-dot-btn ${isCurrent ? 'is-current' : ''}`}
+                    onClick={() => onSelectStar(star.id)}
+                    aria-label={`${star.code} ${star.label}`}
+                    aria-current={isCurrent ? 'step' : undefined}
+                    title={`${star.code} ${star.label}`}
+                  >
+                    <span className="step-dot-core" aria-hidden="true" />
+                  </button>
+                )
+              })}
+            </nav>
           </div>
 
           <button
             ref={closeButtonRef}
             type="button"
             className="dossier-close-btn"
-            onClick={onClose}
+            onClick={triggerClose}
             aria-label="Close and return to universe"
           >
             <span aria-hidden="true">×</span> Close
@@ -118,7 +171,7 @@ export default function SectionPanel({
           <button
             type="button"
             className="dossier-return-btn"
-            onClick={onClose}
+            onClick={triggerClose}
           >
             Return to Universe
           </button>
