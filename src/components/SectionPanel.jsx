@@ -43,6 +43,10 @@ export default function SectionPanel({
 
     closeButtonRef.current?.focus()
 
+    // Lock background page scroll while right-side dossier is open
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         onClose()
@@ -50,7 +54,10 @@ export default function SectionPanel({
     }
 
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
   }, [isOpen, activeStar, onClose])
 
   if (!isOpen || !activeStar) return null
@@ -76,10 +83,11 @@ export default function SectionPanel({
         <header className="dossier-header">
           <div className="dossier-meta-block">
             <p className="dossier-catalog">
-              {activeStar.catalog} • {activeStar.coords}
+              {activeStar.code} / 0{STARS.length} • {activeStar.catalog} •{' '}
+              {activeStar.coords}
             </p>
             <h2 id="dossier-heading" className="dossier-title">
-              {activeStar.code} {activeStar.label}
+              {activeStar.label}
             </h2>
           </div>
 
@@ -88,9 +96,9 @@ export default function SectionPanel({
             type="button"
             className="dossier-close-btn"
             onClick={onClose}
-            aria-label="Return to universe"
+            aria-label="Close and return to universe"
           >
-            Return to Universe
+            <span aria-hidden="true">×</span> Close
           </button>
         </header>
 

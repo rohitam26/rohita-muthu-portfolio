@@ -59,7 +59,7 @@ export const STARS = [
     catalog: 'HD 04 • EPHEMERIS',
     coords: 'RA 13h 29m  DEC +08° 41′',
     label: 'Projects',
-    description: 'Four planetary engineering & AI works',
+    description: 'SQLite-backed engineering & machine learning systems',
     starTint: '#f6ebd8',
     magnitude: '0.9',
     x: 85,
@@ -163,76 +163,6 @@ export const SKILL_GROUPS = [
       'Saga pattern',
       'tenant isolation',
     ],
-  },
-]
-
-export const PROJECTS = [
-  {
-    id: 'evidence-doc-intel',
-    designation: 'BODY I',
-    title: 'Evidence-Grounded Document Intelligence',
-    subtitle: 'Applied LLM & Document Retrieval System',
-    status: 'In Progress',
-    description:
-      'Developing an evidence-grounded document intelligence system intended to extract information from documents and answer questions using retrieved evidence and source citations.',
-    technologies: [],
-    surfaceTone: 'radial-gradient(circle at 28% 30%, #dce7f5 0%, #5e7491 45%, #0c121e 82%, #05070c 100%)',
-    limbTint: 'rgba(186, 212, 244, 0.25)',
-  },
-  {
-    id: 'stockguard',
-    designation: 'BODY II',
-    title: 'StockGuard',
-    subtitle: 'Distributed Inventory & Reservation System',
-    status: null,
-    description:
-      'Backend workflows for atomic inventory reservations, concurrency control, idempotent requests, Saga-style orchestration and Transactional Outbox.',
-    technologies: [
-      'Python',
-      'FastAPI',
-      'PostgreSQL',
-      'SQLAlchemy',
-      'RabbitMQ',
-      'JWT',
-      'Docker',
-      'Kubernetes',
-      'GitHub Actions',
-      'Pytest',
-    ],
-    surfaceTone: 'radial-gradient(circle at 26% 28%, #efe0c9 0%, #8b7355 46%, #181411 82%, #060608 100%)',
-    limbTint: 'rgba(232, 208, 174, 0.22)',
-  },
-  {
-    id: 'workloadlens',
-    designation: 'BODY III',
-    title: 'WorkloadLens',
-    subtitle: 'Multi-Tenant Automation Workload Preview SaaS',
-    status: null,
-    description:
-      'Contributed as Documentation, QA & Deployment Lead to a team-built SaaS platform.',
-    technologies: [
-      'Python',
-      'FastAPI',
-      'React',
-      'TypeScript',
-      'SQLAlchemy',
-      'Azure Container Apps',
-      'Terraform',
-    ],
-    surfaceTone: 'radial-gradient(circle at 30% 26%, #d4dee9 0%, #5a6a7e 46%, #0e131b 82%, #05070a 100%)',
-    limbTint: 'rgba(203, 213, 225, 0.22)',
-  },
-  {
-    id: 'pathsaathi',
-    designation: 'BODY IV',
-    title: 'Pathsaathi',
-    subtitle: 'Location-Based Journey Assistance Application',
-    status: null,
-    description:
-      'Mobile application concept for GPS journey tracking, destination alerts, arrival detection and emergency-contact messaging.',
-    technologies: ['Flutter', 'Dart', 'GPS', 'REST APIs'],
-    surfaceTone: 'radial-gradient(circle at 28% 30%, #d8e2dc 0%, #5b6d68 46%, #0d1413 82%, #050708 100%)',
-    limbTint: 'rgba(189, 214, 206, 0.22)',
   },
 ]
 

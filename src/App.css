@@ -535,6 +535,21 @@ body {
     0 0 28px var(--accent-starlight);
 }
 
+.celestial-star-btn.is-igniting .pinpoint-core {
+  transform: scale(2.1);
+  background: #ffffff;
+  box-shadow:
+    0 0 18px #ffffff,
+    0 0 36px var(--accent-starlight);
+}
+
+.star-burst-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
 .star-designation {
   display: flex;
   flex-direction: column;
@@ -612,13 +627,17 @@ body {
 .observatory-dossier {
   width: min(100%, 660px);
   block-size: 100dvh;
-  background: var(--surface-dossier);
+  background: linear-gradient(
+    180deg,
+    rgba(8, 12, 22, 0.97) 0%,
+    rgba(4, 7, 14, 0.96) 100%
+  );
   border-inline-start: 1px solid var(--hairline);
-  backdrop-filter: blur(18px);
+  box-shadow: -24px 0 64px rgba(0, 0, 0, 0.72);
   display: flex;
   flex-direction: column;
   @media (prefers-reduced-motion: no-preference) {
-    animation: slideDossier 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: slideDossier 0.42s cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
 
@@ -637,6 +656,10 @@ body {
   font-size: 0.7rem;
   letter-spacing: 0.16em;
   color: var(--accent-starlight);
+  @media (prefers-reduced-motion: no-preference) {
+    animation: staggerReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: 0.05s;
+  }
 }
 
 .dossier-title {
@@ -646,6 +669,10 @@ body {
   font-weight: 500;
   line-height: 1.1;
   color: var(--ink-primary);
+  @media (prefers-reduced-motion: no-preference) {
+    animation: staggerReveal 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: 0.11s;
+  }
 }
 
 .dossier-close-btn {
@@ -725,6 +752,28 @@ body {
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dossier-stack > * {
+    animation: staggerReveal 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .dossier-stack > *:nth-child(1) {
+    animation-delay: 0.14s;
+  }
+
+  .dossier-stack > *:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .dossier-stack > *:nth-child(3) {
+    animation-delay: 0.26s;
+  }
+
+  .dossier-stack > *:nth-child(4) {
+    animation-delay: 0.32s;
+  }
 }
 
 .dossier-intro-block {
@@ -1002,6 +1051,71 @@ body {
   margin: 0.15rem 0 0;
   font-size: 0.9rem;
   color: var(--accent-ice);
+}
+
+.project-actions-row {
+  padding-block-start: 0.35rem;
+  border-block-start: 1px solid var(--hairline);
+}
+
+.project-repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-starlight);
+  text-decoration: none;
+  border-block-end: 1px solid rgba(223, 195, 153, 0.35);
+  padding-block: 0.2rem;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.project-repo-link:hover {
+  color: var(--ink-primary);
+  border-color: var(--accent-starlight);
+}
+
+.panel-state-box {
+  padding: 1.5rem;
+  border: 1px solid var(--hairline);
+  background: var(--surface-elevated);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.panel-state-box.is-error {
+  border-color: rgba(223, 195, 153, 0.45);
+}
+
+.state-beacon {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--accent-starlight);
+  @media (prefers-reduced-motion: no-preference) {
+    animation: beaconPulse 1.6s ease-in-out infinite;
+  }
+}
+
+.retry-btn {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--accent-starlight);
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.retry-btn:hover {
+  background: rgba(223, 195, 153, 0.14);
 }
 
 /* Experience Trajectory */
@@ -1295,11 +1409,32 @@ body {
 @keyframes slideDossier {
   from {
     opacity: 0;
-    transform: translateX(28px);
+    transform: translateX(40px) scale(0.992);
   }
   to {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes staggerReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes beaconPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
   }
 }
 

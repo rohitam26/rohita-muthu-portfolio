@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { STARS } from '../data/universeData.js'
 import PortraitCore from './PortraitCore.jsx'
+import StarBurstLayer from './StarBurstLayer.jsx'
 
 const CORE_X = 50
 const CORE_Y = 50
@@ -13,15 +14,27 @@ export default function StarMap({
   onHoverStar,
 }) {
   const [hoveredStarId, setHoveredStarId] = useState(null)
+  const [ignitingStarId, setIgnitingStarId] = useState(null)
+  const [burst, setBurst] = useState(null)
+
   const buttonRefs = useRef([])
+  const pinpointRefs = useRef([])
   const touchOriginRef = useRef(null)
   const scrollDraggedRef = useRef(false)
+  const igniteTimerRef = useRef(null)
+
+  useEffect(() => {
+    return () => {
+      if (igniteTimerRef.current) {
+        window.clearTimeout(igniteTimerRef.current)
+      }
+    }
+  }, [])
 
   const activeStar = STARS.find((s) => s.id === selectedStarId) || null
   const hoveredStar = STARS.find((s) => s.id === hoveredStarId) || null
   const highlightedId = selectedStarId || hoveredStarId
 
-  // Compute subtle camera pan on desktop during star focus before/while panel opens
   const stageTransformStyle = activeStar
     ? {
         '--focus-pan-x': `${(50 - activeStar.x) * 0.22}%`,
@@ -51,12 +64,32 @@ export default function StarMap({
     }
   }
 
-  const handleStarActivate = (starId) => {
+  const handleStarActivate = (star, index) => {
     if (scrollDraggedRef.current) {
       scrollDraggedRef.current = false
       return
     }
-    onSelectStar(starId)
+
+    const pinpoint = pinpointRefs.current[index]
+    if (pinpoint) {
+      const rect = pinpoint.getBoundingClientRect()
+      setBurst({
+        id: Date.now(),
+        x: rect.left + rect.width / 2,
+        y: rect.top + rect.height / 2,
+        tint: star.starTint,
+      })
+    }
+
+    if (igniteTimerRef.current) {
+      window.clearTimeout(igniteTimerRef.current)
+    }
+    setIgnitingStarId(star.id)
+    igniteTimerRef.current = window.setTimeout(() => {
+      setIgnitingStarId(null)
+    }, 480)
+
+    onSelectStar(star.id)
   }
 
   const handleStarKeyDown = (event, index) => {
@@ -79,6 +112,9 @@ export default function StarMap({
       id="universe-main"
       style={stageTransformStyle}
     >
+      {/* Astronomical particle burst & expanding shockwave on star selection */}
+      <StarBurstLayer burst={burst} />
+
       {/* Subtle astrometric constellation & connecting vector lines */}
       <svg
         className="astrometry-svg"
@@ -144,6 +180,7 @@ export default function StarMap({
         <ul className="celestial-star-list">
           {STARS.map((star, index) => {
             const isActive = selectedStarId === star.id
+            const isIgniting = ignitingStarId === star.id
             const isExplored = exploredIds.includes(star.id)
             const alignLeft = star.x > 55
 
@@ -163,11 +200,13 @@ export default function StarMap({
                   }}
                   type="button"
                   className={`celestial-star-btn ${isActive ? 'is-active' : ''} ${
-                    isExplored ? 'is-explored' : ''
-                  } ${alignLeft ? 'label-left' : ''}`}
+                    isIgniting ? 'is-igniting' : ''
+                  } ${isExplored ? 'is-explored' : ''} ${
+                    alignLeft ? 'label-left' : ''
+                  }`}
                   aria-pressed={isActive}
                   aria-label={`${star.code} ${star.label}: ${star.description}`}
-                  onClick={() => handleStarActivate(star.id)}
+                  onClick={() => handleStarActivate(star, index)}
                   onTouchStart={handleTouchStart}
                   onTouchMove={handleTouchMove}
                   onKeyDown={(e) => handleStarKeyDown(e, index)}
@@ -176,7 +215,13 @@ export default function StarMap({
                   onFocus={() => setHover(star.id)}
                   onBlur={() => setHover(null)}
                 >
-                  <span className="star-pinpoint" aria-hidden="true">
+                  <span
+                    ref={(el) => {
+                      pinpointRefs.current[index] = el
+                    }}
+                    className="star-pinpoint"
+                    aria-hidden="true"
+                  >
                     <span className="reticle-ring" />
                     <span className="pinpoint-halo" />
                     <span className="pinpoint-core" />

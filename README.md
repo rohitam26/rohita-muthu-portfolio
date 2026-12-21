@@ -1,36 +1,49 @@
-# Rohita Muthu | Developer Portfolio
+# Rohita Muthu | Cosmic Portfolio
 
-An interactive personal portfolio showcasing my journey as an AI & ML undergraduate, software developer, and aspiring AI engineer.
+An interactive full-stack personal portfolio built with **React + Vite** on the frontend and **Node.js + Express + SQLite** on the backend.
 
-Live repository: https://github.com/rohitam26/rohita-muthu-portfolio
+Repository: https://github.com/rohitam26/rohita-muthu-portfolio
 
-## About Me
+## Features
 
-- **Degree:** B.Tech Artificial Intelligence and Machine Learning student
-- **Institution:** Rajalakshmi Engineering College, Chennai
-- **Expected Graduation:** 2028
-- **Interests:** Machine learning, LLM engineering, backend systems, and intelligent applications
+- **Big Bang Opening Sequence:** Restrained deep-space canvas animation transitioning into the main portfolio, with **Skip Intro**, `sessionStorage` persistence, and `prefers-reduced-motion` support.
+- **Deep-Field Astronomical Canvas:** Multi-depth blackbody starfield, procedural spiral and elliptical galaxies, interstellar dust formations, diffraction-spike stars, and camera/pointer parallax that pauses automatically during the intro or when the browser tab is hidden.
+- **Star-Based Navigation & Particle Burst:** Seven interactive destinations (`01 About Me`, `02 Education`, `03 Skills`, `04 Projects`, `05 Experience`, `06 Achievements`, `07 Contact`) with starlight ignition, shockwave & particle bursts, illuminated constellation vectors, keyboard navigation, and a staggered right-side dossier panel.
+- **Dynamic SQLite Projects API:** `ProjectsPanel` fetches project records dynamically from `/api/projects` via the Fetch API with loading, error/retry, and empty states.
 
-## Tech Stack
+## Technology Stack
 
-Built using only the technologies powering this portfolio application:
+### Frontend
+- React 19
+- Vite 8 (with `/api` dev proxy)
+- JavaScript (ES6+) & JSX
+- HTML5, CSS3 & HTML5 Canvas API
+- Oxlint
 
-- **React 19** — Component-based UI and interactive state management
-- **Vite 8** — Development server and production bundler
-- **JavaScript (ES6+) & JSX** — Application logic and component markup
-- **HTML5 & CSS3** — Semantic landmarks, custom properties, responsive layout, and reduced-motion support
-- **HTML5 Canvas API** — Procedural Big Bang sequence and deep-field astronomical background
-- **Oxlint** — Linting and code quality checks
+### Backend
+- Node.js (`>=22.5.0`, using built-in `node:sqlite`)
+- Express 4
+- SQLite (`portfolio.db`)
+- `cors` & `dotenv`
 
-## Portfolio Architecture
+## Architecture
 
-- **Big Bang Opening Sequence:** Restrained deep-space canvas animation introducing the cosmic environment, with **Skip Intro**, `sessionStorage` persistence, and `prefers-reduced-motion` support.
-- **Deep-Field Astronomical Canvas:** Multi-depth spectral starfield, procedural spiral and elliptical galaxies, interstellar dust lanes, diffraction-spike stars, and camera/pointer parallax with automatic pausing when hidden or during the intro.
-- **Star-Based Navigation:** Seven interactive celestial destinations (`01 About Me`, `02 Education`, `03 Skills`, `04 Projects`, `05 Experience`, `06 Achievements`, `07 Contact`) with hover previews, camera slew focus, illuminated constellation vectors, keyboard navigation, and slide-over dossiers.
+- **Frontend (`src/`):** Single-page React application rendering the deep-space canvas, central portrait (`public/images/rohita.webp`), astrometric star map, and slide-over section panels. Portfolio profile, education, skills, experience, achievements, and contact links live in `src/data/universeData.js`, while `ProjectsPanel.jsx` loads live project records from the backend API.
+- **Backend (`backend/`):** Express REST API initializing a WAL-mode SQLite database (`backend/database/database.js`), seeding the initial project records idempotently on startup (`backend/data/seed.js`), and exposing `/api/health` and `/api/projects` (`backend/routes/projects.js`). During local development, Vite proxies `/api/*` requests to `http://localhost:5000`.
 
-## Project Structure
+## Folder Structure
 
 ```text
+├── backend/
+│   ├── data/
+│   │   └── seed.js
+│   ├── database/
+│   │   └── database.js
+│   ├── routes/
+│   │   └── projects.js
+│   ├── .env.example
+│   ├── package.json
+│   └── server.js
 ├── public/
 │   ├── favicon.svg
 │   ├── icons.svg
@@ -49,6 +62,7 @@ Built using only the technologies powering this portfolio application:
 │   │   ├── CosmicCanvas.jsx
 │   │   ├── PortraitCore.jsx
 │   │   ├── SectionPanel.jsx
+│   │   ├── StarBurstLayer.jsx
 │   │   └── StarMap.jsx
 │   ├── data/
 │   │   └── universeData.js
@@ -63,27 +77,111 @@ Built using only the technologies powering this portfolio application:
 └── vite.config.js
 ```
 
-## Getting Started
+## Prerequisites
 
+- **Node.js `>=22.5.0`** (required for built-in `node:sqlite`)
+- **npm** (included with Node.js)
+
+## Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/rohitam26/rohita-muthu-portfolio.git
+   cd rohita-muthu-portfolio
+   ```
+
+2. **Install frontend dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Install backend dependencies:**
+   ```bash
+   cd backend
+   npm install
+   ```
+
+4. **Configure backend environment variables (optional):**
+   Copy `backend/.env.example` to `backend/.env` if you want to customize the defaults:
+   ```env
+   PORT=5000
+   DB_PATH=./database/portfolio.db
+   CORS_ORIGIN=http://localhost:5173
+   ```
+
+## Running the Application
+
+Run the backend and frontend in two separate terminals:
+
+### 1. Start the Backend (`http://localhost:5000`)
 ```bash
-# Install dependencies
-npm install
-
-# Start the development server
+cd backend
 npm run dev
-
-# Run lint checks
-npm run lint
-
-# Build for production
-npm run build
-
-# Preview the production build locally
-npm run preview
+# or for standard start:
+npm start
 ```
 
-## Contact
+### 2. Start the Frontend (`http://localhost:5173`)
+From the repository root:
+```bash
+npm run dev
+```
 
-- **Email:** rohitam256@gmail.com
-- **GitHub:** https://github.com/rohitam26
-- **LinkedIn:** https://linkedin.com/in/rohita-muthu-a67b0332a
+### Other Frontend Scripts
+```bash
+npm run lint      # Run Oxlint checks
+npm run build     # Build production bundle into dist/
+npm run preview   # Preview production bundle locally
+```
+
+## SQLite Database Initialization
+
+- On backend startup (`server.js`), `initializeDatabase()` creates `backend/database/portfolio.db` (if missing) and ensures the `projects` table exists (`id`, `title`, `description`, `category`, `technologies`, `github_url`, `status`, `created_at`).
+- `seedProjects()` checks `SELECT COUNT(*) FROM projects` and inserts the two initial projects (**StockGuard** and **Adaptive Learning and Predictive Intelligence Platform**) inside a transaction only when the table is empty.
+- You can also run the seed script manually from `backend/`:
+  ```bash
+  npm run seed
+  ```
+
+## API Documentation
+
+### `GET /api/health`
+Verifies Express server availability and SQLite connectivity.
+
+**Response (`200 OK`):**
+```json
+{
+  "status": "ok",
+  "database": "connected",
+  "timestamp": "2026-12-21T17:45:00.000Z"
+}
+```
+
+### `GET /api/projects`
+Returns all project records ordered by `id`, with `technologies` deserialized as a JSON array.
+
+**Response (`200 OK`):**
+```json
+{
+  "projects": [
+    {
+      "id": 1,
+      "title": "StockGuard",
+      "description": "Distributed inventory and reservation system featuring atomic stock reservations, transactional outbox, Saga orchestration and reliable backend workflows.",
+      "category": "Distributed Backend Systems",
+      "technologies": ["Python", "FastAPI", "PostgreSQL", "RabbitMQ", "SQLAlchemy", "Pytest"],
+      "github_url": "https://github.com/rohitam26/stockguard",
+      "status": "Completed",
+      "created_at": "2026-12-21 17:43:08"
+    }
+  ],
+  "count": 2
+}
+```
+
+## Troubleshooting
+
+- **Projects panel shows a connection error:** Ensure the Express backend is running on port `5000` (`cd backend && npm run dev`) so Vite's `/api` proxy can reach `/api/projects`.
+- **`node:sqlite` module not found:** Upgrade to **Node.js 22.5+** (verify with `node -v`).
+- **PowerShell blocks `npm` scripts (`UnauthorizedAccess`):** Run `npm.cmd` instead of `npm` in Windows PowerShell (for example `npm.cmd run dev`).
+- **Port `5000` or `5173` already in use:** Stop the existing process or update `PORT` in `backend/.env` and matching `target` in `vite.config.js`.
