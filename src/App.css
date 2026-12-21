@@ -1,0 +1,1420 @@
+:root {
+  --sky-obsidian: #020306;
+  --sky-deep: #05080f;
+  --surface-dossier: rgba(7, 10, 18, 0.94);
+  --surface-elevated: rgba(13, 18, 30, 0.72);
+  --hairline: rgba(226, 232, 240, 0.14);
+  --hairline-strong: rgba(226, 232, 240, 0.28);
+  --ink-primary: #f4f6f9;
+  --ink-secondary: #b8c2d0;
+  --ink-muted: #7c8799;
+  --accent-starlight: #dfc399;
+  --accent-ice: #b8d0eb;
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--ink-primary);
+  background-color: var(--sky-obsidian);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(a, button):focus-visible {
+  outline: 1.5px solid var(--accent-starlight);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: -4rem;
+  inset-inline-start: 1.25rem;
+  z-index: 120;
+  padding: 0.55rem 1rem;
+  background: var(--sky-deep);
+  border: 1px solid var(--accent-starlight);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+}
+
+/* ==========================================================================
+   OBSERVATORY SHELL & CANVAS
+   ========================================================================== */
+.observatory-shell {
+  position: relative;
+  min-block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  isolation: isolate;
+}
+
+.cosmic-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   BIG BANG OPENING SEQUENCE
+   ========================================================================== */
+.big-bang-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--sky-obsidian);
+  opacity: 1;
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.big-bang-overlay.is-settling {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.big-bang-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.skip-sequence-btn {
+  position: fixed;
+  inset-block-start: 1.5rem;
+  inset-inline-end: 1.75rem;
+  z-index: 3;
+  padding: 0.4rem 0;
+  border: 0;
+  border-block-end: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.skip-sequence-btn:hover {
+  color: var(--ink-primary);
+  border-color: var(--accent-starlight);
+}
+
+/* ==========================================================================
+   TOP & BOTTOM BAR
+   ========================================================================== */
+.top-bar,
+.bottom-bar {
+  position: relative;
+  z-index: 15;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1.25rem 2rem;
+}
+
+.top-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.brand-wordmark {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  color: var(--ink-primary);
+}
+
+.brand-divider {
+  color: var(--ink-muted);
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+
+.text-action-btn {
+  padding: 0.25rem 0;
+  border: 0;
+  border-block-end: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.text-action-btn:hover {
+  color: var(--accent-starlight);
+  border-color: var(--accent-starlight);
+}
+
+.bottom-bar {
+  padding-block: 1rem 1.35rem;
+  border-block-start: 1px solid rgba(226, 232, 240, 0.08);
+}
+
+.guide-note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+.quick-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+}
+
+.index-num-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.5rem;
+  min-block-size: 36px;
+  border: 0;
+  border-block-end: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.index-short {
+  display: none;
+}
+
+.index-num-btn:hover,
+.index-num-btn.is-active {
+  color: var(--ink-primary);
+  border-color: var(--accent-starlight);
+}
+
+.index-num-btn.is-explored {
+  color: var(--accent-ice);
+}
+
+.index-num-btn.is-active {
+  color: var(--accent-starlight);
+}
+
+/* ==========================================================================
+   CELESTIAL SKY CHART & PORTRAIT
+   ========================================================================== */
+.celestial-stage {
+  position: relative;
+  flex: 1;
+  min-block-size: clamp(640px, calc(100dvh - 130px), 780px);
+  width: 100%;
+  max-inline-size: 1360px;
+  margin-inline: auto;
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease;
+}
+
+.celestial-stage.is-focused {
+  transform: translate(var(--focus-pan-x, 0), var(--focus-pan-y, 0)) scale(1.04);
+}
+
+.celestial-stage.has-panel {
+  transform: translateX(-14%) scale(0.98);
+  opacity: 0.46;
+}
+
+.astrometry-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ecliptic-circle {
+  fill: none;
+  stroke: rgba(226, 232, 240, 0.06);
+  stroke-width: 0.14;
+}
+
+.constellation-thread {
+  stroke: rgba(226, 232, 240, 0.11);
+  stroke-width: 0.13;
+}
+
+.radial-vector {
+  stroke: rgba(226, 232, 240, 0.07);
+  stroke-width: 0.12;
+  transition: stroke 0.35s ease, stroke-width 0.35s ease;
+}
+
+.radial-vector.is-highlighted {
+  stroke: rgba(223, 195, 153, 0.45);
+  stroke-width: 0.2;
+}
+
+.constellation-active-beam {
+  stroke: var(--accent-starlight);
+  stroke-width: 0.32;
+  stroke-dasharray: 1.4 0.9;
+  filter: drop-shadow(0 0 3px rgba(223, 195, 153, 0.75));
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fadeIn 0.35s ease-out;
+  }
+}
+
+/* Central Portrait Integration */
+.core-anchor {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: calc(46% + 40px);
+  transform: translate(-50%, -50%);
+  z-index: 6;
+}
+
+.portrait-core {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: opacity 0.45s ease;
+}
+
+.portrait-atmosphere {
+  position: absolute;
+  inset-block-start: -36px;
+  inline-size: 294px;
+  block-size: 294px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(184, 208, 235, 0.12) 0%,
+    rgba(223, 195, 153, 0.05) 45%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.portrait-aperture {
+  position: relative;
+  inline-size: 212px;
+  block-size: 212px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(226, 232, 240, 0.22);
+  background: var(--sky-deep);
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+  transition: border-color 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portrait-aperture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 24px 6px rgba(2, 3, 6, 0.56);
+  pointer-events: none;
+}
+
+.portrait-aperture:hover {
+  border-color: var(--accent-starlight);
+  transform: scale(1.025);
+}
+
+.astrometric-ticks {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px solid rgba(226, 232, 240, 0.08);
+  pointer-events: none;
+}
+
+.portrait-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 47% 94%;
+  transform: scale(1.05);
+  transform-origin: 47% 55%;
+}
+
+.portrait-monogram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-serif);
+  font-size: 2.75rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--ink-primary);
+  background: radial-gradient(circle at 38% 32%, #111827, #04060d 78%);
+}
+
+.core-typography {
+  margin-block-start: 1.4rem;
+  max-inline-size: 360px;
+}
+
+.core-name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.1;
+  color: var(--ink-primary);
+}
+
+.core-caption {
+  margin: 0.45rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   CELESTIAL STAR NODES
+   ========================================================================== */
+.celestial-nav {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.celestial-star-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.celestial-star-item {
+  position: absolute;
+  inset-inline-start: var(--star-x);
+  inset-block-start: var(--star-y);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+
+.celestial-star-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-block-size: 52px;
+  min-inline-size: 170px;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-primary);
+  cursor: pointer;
+  text-align: start;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.3s ease;
+}
+
+.celestial-star-btn.label-left {
+  flex-direction: row-reverse;
+  text-align: end;
+}
+
+.celestial-star-btn:hover,
+.celestial-star-btn:focus-visible {
+  background: rgba(8, 12, 22, 0.68);
+  border-color: rgba(226, 232, 240, 0.14);
+}
+
+.celestial-star-btn.is-active {
+  background: rgba(11, 16, 28, 0.84);
+  border-color: rgba(223, 195, 153, 0.5);
+  transform: scale(1.04);
+}
+
+.star-pinpoint {
+  position: relative;
+  inline-size: 32px;
+  block-size: 32px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.reticle-ring {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 1px solid rgba(226, 232, 240, 0.24);
+  transform: scale(0.72);
+  opacity: 0.45;
+  transition: transform 0.35s ease, opacity 0.35s ease, border-color 0.35s ease;
+}
+
+.pinpoint-halo {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(223, 195, 153, 0.42), transparent 68%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.pinpoint-core {
+  position: relative;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--star-tint, #f8fafc);
+  box-shadow:
+    0 0 8px rgba(255, 255, 255, 0.85),
+    0 0 18px rgba(184, 208, 235, 0.45);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.celestial-star-btn:hover .reticle-ring,
+.celestial-star-btn:focus-visible .reticle-ring,
+.celestial-star-btn.is-active .reticle-ring {
+  transform: scale(1.18);
+  opacity: 1;
+  border-color: var(--accent-starlight);
+}
+
+.celestial-star-btn:hover .pinpoint-halo,
+.celestial-star-btn:focus-visible .pinpoint-halo,
+.celestial-star-btn.is-active .pinpoint-halo {
+  opacity: 1;
+}
+
+.celestial-star-btn:hover .pinpoint-core,
+.celestial-star-btn:focus-visible .pinpoint-core,
+.celestial-star-btn.is-active .pinpoint-core {
+  transform: scale(1.55);
+  background: #ffffff;
+  box-shadow:
+    0 0 14px #ffffff,
+    0 0 28px var(--accent-starlight);
+}
+
+.star-designation {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  max-inline-size: 215px;
+  line-height: 1.25;
+}
+
+.star-index {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  transition: color 0.25s ease;
+}
+
+.star-num {
+  color: var(--accent-starlight);
+}
+
+.star-desc {
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+  opacity: 0;
+  max-block-size: 0;
+  overflow: hidden;
+  transition: opacity 0.25s ease, max-block-size 0.3s ease;
+}
+
+.celestial-star-btn:hover .star-desc,
+.celestial-star-btn:focus-visible .star-desc,
+.celestial-star-btn.is-active .star-desc {
+  opacity: 1;
+  max-block-size: 3.5rem;
+}
+
+.celestial-star-btn:hover .star-index,
+.celestial-star-btn.is-active .star-index {
+  color: var(--accent-starlight);
+}
+
+.celestial-star-btn.is-explored .pinpoint-core {
+  background: var(--accent-starlight);
+}
+
+.sky-telemetry {
+  position: absolute;
+  inset-block-end: 0.5rem;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   ARCHITECTURAL OBSERVATORY DOSSIER (SLIDE-OVER PANEL)
+   ========================================================================== */
+.dossier-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(2, 3, 6, 0.56);
+  display: flex;
+  justify-content: flex-end;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fadeIn 0.25s ease-out;
+  }
+}
+
+.observatory-dossier {
+  width: min(100%, 660px);
+  block-size: 100dvh;
+  background: var(--surface-dossier);
+  border-inline-start: 1px solid var(--hairline);
+  backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: slideDossier 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.dossier-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 2rem 2.25rem 1.5rem;
+  border-block-end: 1px solid var(--hairline);
+}
+
+.dossier-catalog {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: var(--accent-starlight);
+}
+
+.dossier-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ink-primary);
+}
+
+.dossier-close-btn {
+  padding: 0.35rem 0;
+  border: 0;
+  border-block-end: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.dossier-close-btn:hover {
+  color: var(--ink-primary);
+  border-color: var(--accent-starlight);
+}
+
+.dossier-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem 2.25rem;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fadeIn 0.28s ease-out;
+  }
+}
+
+.dossier-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.15rem 2.25rem;
+  border-block-start: 1px solid var(--hairline);
+  background: rgba(3, 5, 10, 0.85);
+}
+
+.dossier-step-btn,
+.dossier-return-btn {
+  padding: 0.35rem 0;
+  border: 0;
+  border-block-end: 1px solid transparent;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.dossier-step-btn {
+  color: var(--ink-muted);
+}
+
+.dossier-step-btn:hover {
+  color: var(--ink-primary);
+  border-color: var(--hairline-strong);
+}
+
+.dossier-return-btn {
+  color: var(--accent-starlight);
+  border-color: rgba(223, 195, 153, 0.35);
+}
+
+.dossier-return-btn:hover {
+  border-color: var(--accent-starlight);
+}
+
+/* ==========================================================================
+   DOSSIER INTERNAL TYPOGRAPHY & SECTIONS
+   ========================================================================== */
+.dossier-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.dossier-intro-block {
+  padding-block-end: 1.5rem;
+  border-block-end: 1px solid var(--hairline);
+}
+
+.editorial-quote {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.55rem;
+  line-height: 1.3;
+  color: var(--ink-primary);
+}
+
+.editorial-subhead {
+  margin: 0.35rem 0 0.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink-primary);
+}
+
+.dossier-paragraph {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 0.9375rem;
+  max-inline-size: 58ch;
+}
+
+.dossier-note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.dossier-section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.section-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-starlight);
+}
+
+.spec-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.25rem;
+  padding-block: 1.25rem;
+  border-block: 1px solid var(--hairline);
+}
+
+.spec-item dt {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-block-end: 0.25rem;
+}
+
+.spec-item dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ink-primary);
+}
+
+.spec-figure {
+  font-family: var(--font-serif);
+  font-size: 1.85rem !important;
+  line-height: 1.1;
+}
+
+.spec-unit {
+  font-size: 1rem;
+  color: var(--ink-muted);
+}
+
+.scale-readout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.scale-header {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.scale-track {
+  block-size: 2px;
+  background: var(--hairline);
+}
+
+.scale-marker {
+  block-size: 100%;
+  background: var(--accent-starlight);
+}
+
+.editorial-tag-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+}
+
+.editorial-tag {
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--hairline);
+  background: rgba(15, 21, 36, 0.55);
+  color: var(--ink-secondary);
+  font-size: 0.8125rem;
+}
+
+/* Skills Ledger */
+.editorial-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  padding-block-end: 0.85rem;
+  border-block-end: 1px solid var(--hairline);
+}
+
+.editorial-tab {
+  padding: 0.25rem 0;
+  border: 0;
+  border-block-end: 1.5px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.editorial-tab:hover,
+.editorial-tab.is-active {
+  color: var(--ink-primary);
+  border-color: var(--accent-starlight);
+}
+
+.discipline-ledger {
+  display: flex;
+  flex-direction: column;
+}
+
+.discipline-row {
+  padding-block: 1.1rem;
+  border-block-end: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.discipline-row:last-child {
+  border-block-end: none;
+}
+
+.discipline-name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+/* Project Ephemeris */
+.ephemeris-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.75rem;
+}
+
+.ephemeris-item {
+  padding: 0.85rem;
+  border: 1px solid var(--hairline);
+  background: rgba(11, 16, 28, 0.55);
+  color: var(--ink-primary);
+  text-align: start;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.ephemeris-item:hover,
+.ephemeris-item.is-selected {
+  border-color: var(--accent-starlight);
+  background: rgba(18, 24, 40, 0.88);
+}
+
+.crescent-disc {
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.crescent-disc-lg {
+  inline-size: 54px;
+  block-size: 54px;
+}
+
+.ephemeris-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.ephemeris-code {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-starlight);
+}
+
+.ephemeris-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.status-tag {
+  align-self: flex-start;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid rgba(223, 195, 153, 0.45);
+  color: var(--accent-starlight);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.planet-dossier {
+  padding: 1.5rem;
+  border: 1px solid var(--hairline);
+  background: var(--surface-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.planet-dossier-head {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.planet-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.planet-subtitle {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  color: var(--accent-ice);
+}
+
+/* Experience Trajectory */
+.trajectory-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-inline-start: 1px solid var(--hairline);
+  margin-inline-start: 0.45rem;
+}
+
+.trajectory-entry {
+  position: relative;
+  padding-inline-start: 1.5rem;
+  padding-block-end: 1.25rem;
+}
+
+.trajectory-entry:last-child {
+  padding-block-end: 0;
+}
+
+.trajectory-card {
+  width: 100%;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--hairline);
+  background: rgba(11, 16, 28, 0.52);
+  color: var(--ink-primary);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.trajectory-card:hover,
+.trajectory-card.is-selected {
+  border-color: var(--accent-starlight);
+  background: var(--surface-elevated);
+}
+
+.trajectory-node {
+  position: absolute;
+  inset-inline-start: -5px;
+  inset-block-start: 1.35rem;
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
+  background: var(--sky-obsidian);
+  border: 1.5px solid var(--ink-secondary);
+}
+
+.trajectory-card.is-selected .trajectory-node {
+  background: var(--accent-starlight);
+  border-color: var(--accent-starlight);
+}
+
+.trajectory-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.trajectory-period {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.trajectory-org {
+  margin: 0.35rem 0 0.15rem;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.trajectory-role {
+  margin: 0 0 0.55rem;
+  font-size: 0.875rem;
+  color: var(--accent-ice);
+}
+
+.trajectory-kind {
+  color: var(--ink-muted);
+}
+
+/* Achievements Constellation */
+.honours-chart {
+  position: relative;
+  block-size: 155px;
+  border: 1px solid var(--hairline);
+  background: radial-gradient(circle at 50% 45%, rgba(28, 38, 60, 0.28), rgba(3, 5, 10, 0.92));
+  overflow: hidden;
+}
+
+.honours-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.honours-line {
+  fill: none;
+  stroke: rgba(223, 195, 153, 0.38);
+  stroke-width: 0.5;
+  stroke-dasharray: 1.6 1.6;
+}
+
+.honours-star {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 0;
+  background: transparent;
+  color: var(--ink-primary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem;
+}
+
+.honours-star-point {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--ink-primary);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.75);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.honours-star.is-selected .honours-star-point,
+.honours-star:hover .honours-star-point {
+  transform: scale(1.45);
+  background: var(--accent-starlight);
+  box-shadow: 0 0 14px var(--accent-starlight);
+}
+
+.honours-star-greek {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+}
+
+.honours-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-block-start: 1px solid var(--hairline);
+}
+
+.honours-row {
+  width: 100%;
+  padding: 1rem 0.75rem;
+  border: 0;
+  border-block-end: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--ink-primary);
+  text-align: start;
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  transition: background-color 0.2s ease;
+}
+
+.honours-row:hover,
+.honours-row.is-selected {
+  background: rgba(18, 24, 40, 0.65);
+}
+
+.honours-symbol {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--accent-starlight);
+  inline-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.honours-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.honours-copy strong {
+  font-weight: 500;
+}
+
+.honours-copy span {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+/* Contact Ledger */
+.channel-ledger {
+  border-block-start: 1px solid var(--hairline);
+}
+
+.channel-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-block-end: 1px solid var(--hairline);
+  padding-inline-end: 0.5rem;
+}
+
+.channel-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 0.5rem;
+  text-decoration: none;
+  color: var(--ink-primary);
+}
+
+.channel-link:hover .channel-value {
+  color: var(--accent-starlight);
+}
+
+.channel-icon {
+  color: var(--ink-secondary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.channel-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.channel-name {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-starlight);
+}
+
+.channel-value {
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+
+.channel-desc {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.channel-arrow {
+  color: var(--ink-muted);
+}
+
+.copy-btn {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.copy-btn:hover {
+  border-color: var(--accent-starlight);
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideDossier {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE MOBILE & TABLET LAYOUT
+   ========================================================================== */
+@media (max-width: 900px) {
+  .celestial-stage.is-focused,
+  .celestial-stage.has-panel {
+    transform: none;
+  }
+
+  .celestial-stage.has-panel {
+    opacity: 0.35;
+  }
+
+  .celestial-stage {
+    min-block-size: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.25rem;
+    padding: 1rem 1.25rem 2.75rem;
+    box-sizing: border-box;
+  }
+
+  .astrometry-svg,
+  .sky-telemetry {
+    display: none;
+  }
+
+  .core-anchor {
+    position: relative;
+    inset: auto;
+    transform: none;
+    padding-block-start: 1.25rem;
+  }
+
+  .portrait-aperture {
+    inline-size: 176px;
+    block-size: 176px;
+  }
+
+  .portrait-atmosphere {
+    inline-size: 242px;
+    block-size: 242px;
+    inset-block-start: -30px;
+  }
+
+  .celestial-nav {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    pointer-events: auto;
+  }
+
+  .celestial-star-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+    gap: 0.75rem 1.25rem;
+    border-block-start: 1px solid var(--hairline);
+    padding-block-start: 1.25rem;
+  }
+
+  .celestial-star-item {
+    position: relative;
+    inset: auto;
+    transform: none;
+  }
+
+  .celestial-star-btn,
+  .celestial-star-btn.label-left {
+    width: 100%;
+    min-block-size: 56px;
+    flex-direction: row;
+    text-align: start;
+    gap: 0.85rem;
+    padding: 0.75rem 0.65rem;
+    border: 1px solid rgba(226, 232, 240, 0.1);
+    background: rgba(7, 10, 18, 0.62);
+  }
+
+  .star-designation {
+    max-inline-size: none;
+  }
+
+  .star-desc {
+    opacity: 1;
+    max-block-size: none;
+  }
+
+  .index-num-btn {
+    min-block-size: 44px;
+    padding-inline: 0.55rem;
+  }
+
+  .index-short {
+    display: inline;
+  }
+}
+
+@media (max-width: 640px) {
+  .top-bar,
+  .bottom-bar {
+    padding-inline: 1.25rem;
+  }
+
+  .dossier-header,
+  .dossier-body,
+  .dossier-footer {
+    padding-inline: 1.25rem;
+  }
+
+  .planet-dossier-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
