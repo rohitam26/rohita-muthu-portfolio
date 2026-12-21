@@ -11,31 +11,16 @@ Live repository: https://github.com/rohitam26/rohita-muthu-portfolio
 - **Expected Graduation:** 2028
 - **Interests:** Machine learning, LLM engineering, backend systems, and intelligent applications
 
-## Technology Stack
+## Tech Stack
 
-### Frontend
-- **Practical experience:** React, Vite, JavaScript (ES6+), JSX, CSS3, HTML5, HTML5 Canvas API
+Built using only the technologies powering this portfolio application:
 
-### AI & Machine Learning
-- **Practical & project experience:** Python, Machine learning, Natural language processing (text classification), RAG and document intelligence *(actively exploring in ongoing work)*
-- **Coursework & lab familiarity:** Scikit-learn, PyTorch, Deep learning
-
-### Backend & Engineering
-- **Practical experience:** FastAPI, REST APIs, PostgreSQL, RabbitMQ, Docker, Pytest, Git and GitHub
-
-## Featured Projects
-
-### [Evidence-Grounded Document Intelligence](https://github.com/rohitam26/evidence-grounded-document-intelligence) *(In Progress)*
-An ongoing document intelligence project exploring OCR, hybrid retrieval-augmented generation, semantic search, reranking, and tool-using AI agents.
-
-### [StockGuard](https://github.com/rohitam26/stockguard)
-A distributed inventory and reservation system built around FastAPI, PostgreSQL, atomic reservations, transactional outbox, Saga orchestration, and RabbitMQ.
-
-### [Adaptive Learning and Predictive Intelligence Platform](https://github.com/rohitam26/adaptive-learning-predictive-intelligence)
-A machine learning internship project involving predictive intelligence, personalized learning, and model-driven insights.
-
-### [WorkloadLens](https://github.com/rohitam26/UC-05_automation-workload)
-A multi-tenant SaaS application developed for workload analysis and automation.
+- **React 19** — Component-based UI and interactive state management
+- **Vite 8** — Development server and production bundler
+- **JavaScript (ES6+) & JSX** — Application logic and component markup
+- **HTML5 & CSS3** — Semantic landmarks, custom properties, responsive layout, and reduced-motion support
+- **HTML5 Canvas API** — Procedural Big Bang sequence and deep-field astronomical background
+- **Oxlint** — Linting and code quality checks
 
 ## Portfolio Architecture
 
