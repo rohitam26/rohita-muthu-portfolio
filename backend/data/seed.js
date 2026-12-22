@@ -23,7 +23,7 @@ export const INITIAL_PROJECTS = [
   {
     title: 'Adaptive Learning and Predictive Intelligence Platform',
     description:
-      'Machine learning project developed during my internship, focused on adaptive learning and predictive intelligence.',
+      'Machine learning internship project focused on adaptive learning and predictive intelligence.',
     category: 'Machine Learning & Applied AI',
     technologies: [
       'Python',

@@ -117,10 +117,9 @@ body {
 }
 
 /* ==========================================================================
-   TOP & BOTTOM BAR
+   TOP BAR
    ========================================================================== */
-.top-bar,
-.bottom-bar {
+.top-bar {
   position: relative;
   z-index: 15;
   display: flex;
@@ -175,130 +174,30 @@ body {
   border-color: var(--accent-starlight);
 }
 
-.bottom-bar {
-  padding-block: 1rem 1.35rem;
-  border-block-start: 1px solid rgba(226, 232, 240, 0.08);
-}
-
-.guide-note {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  color: var(--ink-muted);
-}
-
-.quick-index {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 0.65rem;
-}
-
-.index-num-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.35rem 0.5rem;
-  min-block-size: 36px;
-  border: 0;
-  border-block-end: 1px solid transparent;
-  background: transparent;
-  color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.index-short {
-  display: none;
-}
-
-.index-num-btn:hover,
-.index-num-btn.is-active {
-  color: var(--ink-primary);
-  border-color: var(--accent-starlight);
-}
-
-.index-num-btn.is-explored {
-  color: var(--accent-ice);
-}
-
-.index-num-btn.is-active {
-  color: var(--accent-starlight);
-}
-
 /* ==========================================================================
-   CELESTIAL SKY CHART & PORTRAIT
+   EDITORIAL STAGE & PORTRAIT IDENTITY
    ========================================================================== */
-.celestial-stage {
+.editorial-stage {
   position: relative;
-  flex: 1;
-  min-block-size: clamp(620px, calc(100dvh - 145px), 780px);
-  width: 100%;
-  max-inline-size: 1360px;
-  margin-inline: auto;
-  transition:
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.45s ease;
-}
-
-.celestial-stage.is-focused {
-  transform: translate(var(--focus-pan-x, 0), var(--focus-pan-y, 0)) scale(1.04);
-}
-
-.celestial-stage.has-panel {
-  transform: translateX(-14%) scale(0.98);
-  opacity: 0.46;
-}
-
-.astrometry-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.ecliptic-circle {
-  fill: none;
-  stroke: rgba(226, 232, 240, 0.045);
-  stroke-width: 0.12;
-}
-
-.constellation-thread {
-  stroke: rgba(226, 232, 240, 0.055);
-  stroke-width: 0.1;
-}
-
-.radial-vector {
-  stroke: rgba(223, 195, 153, 0);
-  stroke-width: 0.1;
-  transition: stroke 0.45s ease, stroke-width 0.45s ease;
-}
-
-.radial-vector.is-highlighted {
-  stroke: rgba(223, 195, 153, 0.28);
-  stroke-width: 0.15;
-}
-
-.constellation-active-beam {
-  stroke: rgba(223, 195, 153, 0.56);
-  stroke-width: 0.22;
-  stroke-dasharray: 1.2 0.9;
-  @media (prefers-reduced-motion: no-preference) {
-    animation: fadeIn 0.4s ease-out;
-  }
-}
-
-/* Central Portrait Integration */
-.core-anchor {
-  position: absolute;
-  inset-inline-start: 50%;
-  inset-block-start: calc(46% + 40px);
-  transform: translate(-50%, -50%);
   z-index: 6;
+  flex: 1;
+  width: 100%;
+  max-inline-size: 1180px;
+  margin-inline: auto;
+  padding: 1.5rem 2rem 2.75rem;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.92fr) minmax(320px, 1.08fr);
+  align-items: center;
+  gap: 2.5rem 4rem;
+}
+
+.editorial-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-block-start: 2.25rem;
 }
 
 .portrait-core {
@@ -307,7 +206,14 @@ body {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  transition: opacity 0.45s ease;
+}
+
+.identity-summary {
+  margin: 1rem 0 0;
+  max-inline-size: 340px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
 }
 
 .portrait-atmosphere {
@@ -409,332 +315,144 @@ body {
 }
 
 /* ==========================================================================
-   CELESTIAL STAR NODES
+   EDITORIAL TYPOGRAPHIC NAVIGATION
    ========================================================================== */
-.celestial-nav {
-  position: absolute;
-  inset: 0;
-  z-index: 8;
-  pointer-events: none;
+.editorial-directory {
+  width: 100%;
 }
 
-.celestial-star-list {
+.editorial-nav {
+  width: 100%;
+}
+
+.editorial-nav-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block-end: 0.75rem;
+  border-block-end: 1px solid rgba(226, 232, 240, 0.12);
+}
+
+.editorial-nav-kicker,
+.editorial-nav-count {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  color: var(--ink-muted);
+}
+
+.editorial-nav-list {
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.editorial-nav-item {
+  border-block-end: 1px solid rgba(226, 232, 240, 0.08);
+}
+
+.editorial-nav-btn {
+  position: relative;
   width: 100%;
-  height: 100%;
-}
-
-.celestial-star-item {
-  position: absolute;
-  inset-inline-start: var(--star-x);
-  inset-block-start: var(--star-y);
-  transform: translate(-33px, -50%);
-  pointer-events: auto;
-}
-
-.celestial-star-item.item-label-left {
-  transform: translate(calc(-100% + 33px), -50%);
-}
-
-.celestial-star-btn {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: 2.2rem 1fr auto;
   align-items: center;
-  gap: 0.75rem;
-  min-block-size: 54px;
-  min-inline-size: 168px;
-  padding: 0.45rem 0.65rem;
+  gap: 1rem;
+  padding: 0.95rem 0.75rem 0.95rem 0.5rem;
+  min-block-size: 58px;
   border: 0;
   background: transparent;
   color: var(--ink-primary);
-  cursor: pointer;
   text-align: start;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+  transition:
+    background-color 0.28s ease,
+    padding-inline-start 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.celestial-star-btn.label-left {
-  flex-direction: row-reverse;
-  text-align: end;
-}
-
-.celestial-star-btn.is-active {
-  transform: scale(1.03);
-}
-
-/* Layered circular telescope-captured star (zero cross-rays or reticles) */
-.astronomical-star {
-  position: relative;
-  inline-size: 46px;
-  block-size: 46px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  transform: scale(var(--star-scale, 1));
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Outer cool-blue atmospheric light scattering */
-.star-scatter {
+.editorial-nav-btn::before {
+  content: '';
   position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(164, 198, 240, 0.16) 0%,
-    rgba(120, 162, 222, 0.05) 45%,
-    transparent 74%
-  );
-  opacity: 0.72;
-  transition: opacity 0.4s ease, transform 0.45s ease;
+  inset-inline-start: 0;
+  inset-block: 14%;
+  inline-size: 2px;
+  background: var(--accent-starlight);
+  opacity: 0;
+  transform: scaleY(0.4);
+  transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Low-opacity champagne-to-blue atmospheric bloom */
-.star-bloom {
-  position: absolute;
-  inset: 6px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(242, 218, 178, 0.26) 0%,
-    rgba(188, 212, 242, 0.09) 52%,
-    transparent 78%
-  );
-  opacity: 0.76;
-  transition: opacity 0.4s ease, transform 0.45s ease;
+.editorial-nav-btn:hover,
+.editorial-nav-btn:focus-visible,
+.editorial-nav-btn.is-active {
+  background: rgba(11, 16, 28, 0.58);
+  padding-inline-start: 1rem;
 }
 
-/* Soft champagne-gold inner halo */
-.star-corona {
-  position: absolute;
-  inset: 13px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 250, 238, 0.85) 0%,
-    rgba(230, 198, 148, 0.42) 44%,
-    rgba(223, 195, 153, 0.08) 76%,
-    transparent 92%
-  );
-  opacity: 0.82;
-  transition: opacity 0.35s ease, transform 0.4s ease;
-  @media (prefers-reduced-motion: no-preference) {
-    animation: starScintillate 5.8s ease-in-out infinite;
-    animation-delay: var(--twinkle-delay, 0s);
-  }
-}
-
-/* Compact warm-white central stellar core */
-.star-nucleus {
-  position: relative;
-  inline-size: 5.5px;
-  block-size: 5.5px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    #ffffff 0%,
-    #fff7e4 55%,
-    var(--star-tint, #e8cfa4) 100%
-  );
-  box-shadow:
-    0 0 6px rgba(255, 252, 242, 0.92),
-    0 0 14px rgba(223, 195, 153, 0.38);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-/* Fine asymmetric surrounding stellar dust motes */
-.star-dust-mote {
-  position: absolute;
-  border-radius: 50%;
-  background: #f4ebd8;
-  pointer-events: none;
-  opacity: 0.16;
-  transition: opacity 0.4s ease, transform 0.45s ease;
-}
-
-.mote-1 {
-  inline-size: 1.5px;
-  block-size: 1.5px;
-  inset-block-start: 10px;
-  inset-inline-start: 12px;
-}
-
-.mote-2 {
-  inline-size: 1.5px;
-  block-size: 1.5px;
-  inset-block-start: 14px;
-  inset-inline-end: 9px;
-  background: #cde0f5;
-  opacity: 0.14;
-}
-
-.mote-3 {
-  inline-size: 1px;
-  block-size: 1px;
-  inset-block-end: 10px;
-  inset-inline-start: 14px;
-  opacity: 0.14;
-}
-
-.mote-4 {
-  inline-size: 1.5px;
-  block-size: 1.5px;
-  inset-block-end: 13px;
-  inset-inline-end: 13px;
-  opacity: 0.18;
-}
-
-/* Hover state: slightly brighter core, gently expanded halo, subtle dust */
-.celestial-star-btn:hover .star-scatter,
-.celestial-star-btn:focus-visible .star-scatter {
-  opacity: 0.95;
-  transform: scale(1.18);
-}
-
-.celestial-star-btn:hover .star-bloom,
-.celestial-star-btn:focus-visible .star-bloom {
-  opacity: 0.95;
-  transform: scale(1.2);
-}
-
-.celestial-star-btn:hover .star-corona,
-.celestial-star-btn:focus-visible .star-corona {
+.editorial-nav-btn:hover::before,
+.editorial-nav-btn:focus-visible::before,
+.editorial-nav-btn.is-active::before {
   opacity: 1;
-  transform: scale(1.18);
+  transform: scaleY(1);
 }
 
-.celestial-star-btn:hover .star-nucleus,
-.celestial-star-btn:focus-visible .star-nucleus {
-  transform: scale(1.25);
-  box-shadow:
-    0 0 10px rgba(255, 253, 245, 0.98),
-    0 0 22px rgba(223, 195, 153, 0.56),
-    0 0 34px rgba(164, 198, 240, 0.24);
-}
-
-.celestial-star-btn:hover .star-dust-mote,
-.celestial-star-btn:focus-visible .star-dust-mote {
-  opacity: 0.52;
-  transform: scale(1.15);
-}
-
-/* Activation pulse state */
-.celestial-star-btn.is-igniting .star-bloom {
-  opacity: 1;
-  transform: scale(1.58);
-}
-
-.celestial-star-btn.is-igniting .star-corona {
-  opacity: 1;
-  transform: scale(1.55);
-}
-
-.celestial-star-btn.is-igniting .star-nucleus {
-  transform: scale(1.8);
-  box-shadow:
-    0 0 18px #ffffff,
-    0 0 34px rgba(223, 195, 153, 0.85),
-    0 0 52px rgba(164, 198, 240, 0.38);
-}
-
-/* Selected state: intense luminous core, wider soft bloom, shimmering particles */
-.celestial-star-btn.is-active .star-scatter {
-  opacity: 1;
-  transform: scale(1.32);
-}
-
-.celestial-star-btn.is-active .star-bloom {
-  opacity: 1;
-  transform: scale(1.38);
-}
-
-.celestial-star-btn.is-active .star-corona {
-  opacity: 1;
-  transform: scale(1.32);
-}
-
-.celestial-star-btn.is-active .star-nucleus {
-  transform: scale(1.42);
-  box-shadow:
-    0 0 13px #ffffff,
-    0 0 28px rgba(223, 195, 153, 0.74),
-    0 0 46px rgba(164, 198, 240, 0.28);
-}
-
-.celestial-star-btn.is-active .star-dust-mote {
-  opacity: 0.82;
-  @media (prefers-reduced-motion: no-preference) {
-    animation: dustShimmer 3.6s ease-in-out infinite alternate;
-  }
-}
-
-.celestial-star-btn.is-explored:not(.is-active) .star-nucleus {
-  box-shadow:
-    0 0 9px rgba(255, 250, 236, 0.92),
-    0 0 20px rgba(223, 195, 153, 0.48);
-}
-
-.star-burst-canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 25;
-  pointer-events: none;
-}
-
-.star-designation {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  max-inline-size: 215px;
-  line-height: 1.25;
-  text-shadow: 0 1px 10px rgba(2, 3, 6, 0.92);
-}
-
-.star-index {
+.nav-code {
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-starlight);
+}
+
+.nav-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.nav-label {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1.9vw, 1.48rem);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
   color: var(--ink-primary);
-  transition: color 0.25s ease;
+  transition: color 0.22s ease;
 }
 
-.star-num {
-  color: var(--accent-starlight);
-}
-
-.star-desc {
-  font-size: 0.75rem;
-  color: var(--ink-secondary);
-  opacity: 0;
-  max-block-size: 0;
-  overflow: hidden;
-  transition: opacity 0.25s ease, max-block-size 0.3s ease;
-}
-
-.celestial-star-btn:hover .star-desc,
-.celestial-star-btn:focus-visible .star-desc,
-.celestial-star-btn.is-active .star-desc {
-  opacity: 1;
-  max-block-size: 3.5rem;
-}
-
-.celestial-star-btn:hover .star-index,
-.celestial-star-btn.is-active .star-index {
-  color: var(--accent-starlight);
-}
-
-.sky-telemetry {
-  position: absolute;
-  inset-block-end: 0.5rem;
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.16em;
+.nav-desc {
+  font-size: 0.8rem;
   color: var(--ink-muted);
-  white-space: nowrap;
-  pointer-events: none;
+  line-height: 1.35;
+  transition: color 0.22s ease;
+}
+
+.nav-arrow {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--accent-starlight);
+  opacity: 0.35;
+  transform: translateX(-4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.editorial-nav-btn:hover .nav-label,
+.editorial-nav-btn:focus-visible .nav-label,
+.editorial-nav-btn.is-active .nav-label {
+  color: var(--accent-starlight);
+}
+
+.editorial-nav-btn:hover .nav-desc,
+.editorial-nav-btn:focus-visible .nav-desc,
+.editorial-nav-btn.is-active .nav-desc {
+  color: var(--ink-secondary);
+}
+
+.editorial-nav-btn:hover .nav-arrow,
+.editorial-nav-btn:focus-visible .nav-arrow,
+.editorial-nav-btn.is-active .nav-arrow {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 /* ==========================================================================
@@ -1626,29 +1344,6 @@ body {
   }
 }
 
-@keyframes starScintillate {
-  0%,
-  100% {
-    opacity: 0.72;
-    transform: scale(0.98);
-  }
-  50% {
-    opacity: 0.95;
-    transform: scale(1.04);
-  }
-}
-
-@keyframes dustShimmer {
-  from {
-    opacity: 0.45;
-    transform: scale(0.9);
-  }
-  to {
-    opacity: 0.95;
-    transform: scale(1.25);
-  }
-}
-
 @keyframes staggerReveal {
   from {
     opacity: 0;
@@ -1674,35 +1369,14 @@ body {
    RESPONSIVE MOBILE & TABLET LAYOUT
    ========================================================================== */
 @media (max-width: 900px) {
-  .celestial-stage.is-focused,
-  .celestial-stage.has-panel {
-    transform: none;
-  }
-
-  .celestial-stage.has-panel {
-    opacity: 0.35;
-  }
-
-  .celestial-stage {
-    min-block-size: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  .editorial-stage {
+    grid-template-columns: 1fr;
     gap: 2.25rem;
-    padding: 1rem 1.25rem 2.75rem;
-    box-sizing: border-box;
+    padding: 0.75rem 1.5rem 2.5rem;
   }
 
-  .astrometry-svg,
-  .sky-telemetry {
-    display: none;
-  }
-
-  .core-anchor {
-    position: relative;
-    inset: auto;
-    transform: none;
-    padding-block-start: 1.25rem;
+  .editorial-identity {
+    padding-block-start: 0.75rem;
   }
 
   .portrait-aperture {
@@ -1716,67 +1390,17 @@ body {
     inset-block-start: -30px;
   }
 
-  .celestial-nav {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    pointer-events: auto;
-  }
-
-  .celestial-star-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
-    gap: 0.75rem 1.25rem;
-    border-block-start: 1px solid var(--hairline);
-    padding-block-start: 1.25rem;
-  }
-
-  .celestial-star-item,
-  .celestial-star-item.item-label-left {
-    position: relative;
-    inset: auto;
-    transform: none;
-  }
-
-  .celestial-star-btn,
-  .celestial-star-btn.label-left {
-    width: 100%;
-    min-block-size: 58px;
-    flex-direction: row;
-    text-align: start;
-    gap: 0.85rem;
-    padding: 0.7rem 0.75rem;
-    border: 1px solid rgba(226, 232, 240, 0.1);
-    background: rgba(7, 10, 18, 0.68);
-  }
-
-  .celestial-star-btn.is-active {
-    transform: none;
-    border-color: rgba(223, 195, 153, 0.48);
-  }
-
-  .star-designation {
-    max-inline-size: none;
-  }
-
-  .star-desc {
-    opacity: 1;
-    max-block-size: none;
-  }
-
-  .index-num-btn {
-    min-block-size: 44px;
-    padding-inline: 0.55rem;
-  }
-
-  .index-short {
-    display: inline;
+  .editorial-nav-btn {
+    padding-block: 0.85rem;
   }
 }
 
 @media (max-width: 640px) {
-  .top-bar,
-  .bottom-bar {
+  .top-bar {
+    padding-inline: 1.25rem;
+  }
+
+  .editorial-stage {
     padding-inline: 1.25rem;
   }
 

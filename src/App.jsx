@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import './App.css'
 import BigBangIntro from './components/BigBangIntro.jsx'
 import CosmicCanvas from './components/CosmicCanvas.jsx'
+import EditorialNav from './components/EditorialNav.jsx'
+import PortraitCore from './components/PortraitCore.jsx'
 import SectionPanel from './components/SectionPanel.jsx'
-import StarMap from './components/StarMap.jsx'
-import { IDENTITY, STARS } from './data/universeData.js'
+import { DESTINATIONS, IDENTITY } from './data/universeData.js'
 
 const INTRO_STORAGE_KEY = 'rohita-big-bang-seen'
 
@@ -18,20 +19,9 @@ function hasSeenIntroInSession() {
 
 export default function App() {
   const [showIntro, setShowIntro] = useState(() => !hasSeenIntroInSession())
-  const [selectedStarId, setSelectedStarId] = useState(null)
+  const [selectedSectionId, setSelectedSectionId] = useState(null)
   const [panelOpen, setPanelOpen] = useState(false)
-  const [hoveredStarId, setHoveredStarId] = useState(null)
-  const [exploredIds, setExploredIds] = useState([])
   const lastFocusedRef = useRef(null)
-  const slewTimerRef = useRef(null)
-
-  useEffect(() => {
-    return () => {
-      if (slewTimerRef.current) {
-        window.clearTimeout(slewTimerRef.current)
-      }
-    }
-  }, [])
 
   const handleCompleteIntro = useCallback(() => {
     try {
@@ -43,66 +33,39 @@ export default function App() {
   }, [])
 
   const handleReplayIntro = () => {
-    if (slewTimerRef.current) {
-      window.clearTimeout(slewTimerRef.current)
-    }
     setPanelOpen(false)
-    setSelectedStarId(null)
+    setSelectedSectionId(null)
     setShowIntro(true)
   }
 
-  const handleSelectStar = useCallback(
-    (starId) => {
-      if (!selectedStarId && document.activeElement instanceof HTMLElement) {
+  const handleSelectSection = useCallback(
+    (sectionId) => {
+      if (!panelOpen && document.activeElement instanceof HTMLElement) {
         lastFocusedRef.current = document.activeElement
       }
 
-      if (slewTimerRef.current) {
-        window.clearTimeout(slewTimerRef.current)
-      }
-
-      setSelectedStarId(starId)
-      setExploredIds((prev) => (prev.includes(starId) ? prev : [...prev, starId]))
-
-      const reducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)',
-      ).matches
-
-      // If panel is already open (Prev/Next switch) or reduced motion is set,
-      // keep/open panel smoothly; otherwise slew camera toward star first.
-      if (panelOpen || reducedMotion) {
-        setPanelOpen(true)
-      } else {
-        slewTimerRef.current = window.setTimeout(() => {
-          setPanelOpen(true)
-        }, 340)
-      }
+      setSelectedSectionId(sectionId)
+      setPanelOpen(true)
     },
-    [panelOpen, selectedStarId],
+    [panelOpen],
   )
 
   const handleClosePanel = useCallback(() => {
-    if (slewTimerRef.current) {
-      window.clearTimeout(slewTimerRef.current)
-    }
     setPanelOpen(false)
-    setSelectedStarId(null)
+    setSelectedSectionId(null)
     window.requestAnimationFrame(() => {
       lastFocusedRef.current?.focus?.()
     })
   }, [])
 
-  const cameraTarget =
-    STARS.find((s) => s.id === (selectedStarId || hoveredStarId)) || null
-
   return (
     <div className="observatory-shell">
-      <a href="#universe-main" className="skip-link">
-        Skip to celestial chart
+      <a href="#portfolio-main" className="skip-link">
+        Skip to portfolio navigation
       </a>
 
       {/* Deep-Field Astrophotography Canvas */}
-      <CosmicCanvas focusTarget={cameraTarget} isPaused={showIntro} />
+      <CosmicCanvas isPaused={showIntro} />
 
       {/* Quiet Editorial Top Bar */}
       <header className="top-bar">
@@ -123,53 +86,28 @@ export default function App() {
         </button>
       </header>
 
-      {/* Main Spatial Sky Chart & Portrait */}
-      <StarMap
-        selectedStarId={selectedStarId}
-        panelOpen={panelOpen}
-        exploredIds={exploredIds}
-        onSelectStar={handleSelectStar}
-        onHoverStar={setHoveredStarId}
-      />
+      {/* Main Editorial Overview & Section Index */}
+      <main id="portfolio-main" className="editorial-stage">
+        <section className="editorial-identity" aria-label="Introduction">
+          <PortraitCore onCenterClick={() => handleSelectSection('about')} />
+          <p className="identity-summary">{IDENTITY.introSummary}</p>
+        </section>
 
-      {/* Quiet Bottom Exploration Index */}
-      <footer className="bottom-bar" aria-label="Celestial destination index">
-        <p className="guide-note">
-          {selectedStarId
-            ? 'Press Esc or Return to Universe to reset camera'
-            : 'Hover a star to preview • Click or use arrow keys to explore'}
-        </p>
+        <section className="editorial-directory" aria-label="Portfolio index">
+          <EditorialNav
+            destinations={DESTINATIONS}
+            activeSectionId={selectedSectionId}
+            onSelectSection={handleSelectSection}
+          />
+        </section>
+      </main>
 
-        <nav aria-label="Destination index" className="quick-index">
-          {STARS.map((star) => {
-            const isActive = selectedStarId === star.id
-            const isExplored = exploredIds.includes(star.id)
-            return (
-              <button
-                key={star.id}
-                type="button"
-                className={`index-num-btn ${isActive ? 'is-active' : ''} ${
-                  isExplored ? 'is-explored' : ''
-                }`}
-                onClick={() => handleSelectStar(star.id)}
-                aria-label={`${star.code} ${star.label}`}
-                aria-pressed={isActive}
-                title={`${star.code} ${star.label}`}
-              >
-                <span className="index-num">{star.code}</span>
-                <span className="index-short">{star.label}</span>
-              </button>
-            )
-          })}
-        </nav>
-      </footer>
-
-      {/* Spatial Slide-Over Observatory Dossier */}
+      {/* Slide-Over Section Dossier */}
       <SectionPanel
-        activeStarId={selectedStarId}
+        activeSectionId={selectedSectionId}
         isOpen={panelOpen}
         onClose={handleClosePanel}
-        onSelectStar={handleSelectStar}
+        onSelectSection={handleSelectSection}
       />
 
       {/* Restrained Big Bang Opening */}
