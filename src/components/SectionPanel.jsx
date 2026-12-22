@@ -119,6 +119,7 @@ export default function SectionPanel({
             <h2 id="dossier-heading" className="dossier-title">
               {activeStar.label}
             </h2>
+            <p className="dossier-lead-desc">{activeStar.description}</p>
 
             {/* Subtle celestial destination sequence indicator */}
             <nav

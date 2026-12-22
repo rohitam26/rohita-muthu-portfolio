@@ -503,6 +503,30 @@ body {
   }
 }
 
+/* Very restrained diagonal telescope diffraction wisps */
+.star-diffraction {
+  position: absolute;
+  inline-size: 32px;
+  block-size: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 248, 232, 0.48) 50%,
+    transparent 100%
+  );
+  opacity: 0.14;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.4s ease;
+}
+
+.diffraction-a {
+  transform: rotate(28deg) scaleX(0.75);
+}
+
+.diffraction-b {
+  transform: rotate(-32deg) scaleX(0.75);
+}
+
 .star-nucleus {
   position: relative;
   inline-size: 6px;
@@ -590,6 +614,18 @@ body {
   opacity: 0.65;
 }
 
+.celestial-star-btn:hover .diffraction-a,
+.celestial-star-btn:focus-visible .diffraction-a {
+  opacity: 0.44;
+  transform: rotate(28deg) scaleX(0.95);
+}
+
+.celestial-star-btn:hover .diffraction-b,
+.celestial-star-btn:focus-visible .diffraction-b {
+  opacity: 0.44;
+  transform: rotate(-32deg) scaleX(0.95);
+}
+
 /* Dramatic stellar energy release during activation */
 .celestial-star-btn.is-igniting .star-corona {
   opacity: 1;
@@ -604,6 +640,16 @@ body {
     0 0 54px rgba(184, 210, 242, 0.42);
 }
 
+.celestial-star-btn.is-igniting .diffraction-a {
+  opacity: 0.72;
+  transform: rotate(28deg) scaleX(1.22);
+}
+
+.celestial-star-btn.is-igniting .diffraction-b {
+  opacity: 0.72;
+  transform: rotate(-32deg) scaleX(1.22);
+}
+
 /* Selected focal star state */
 .celestial-star-btn.is-active .star-scatter {
   opacity: 1;
@@ -613,6 +659,23 @@ body {
 .celestial-star-btn.is-active .star-corona {
   opacity: 1;
   transform: scale(1.28);
+}
+
+.celestial-star-btn.is-active .diffraction-a {
+  opacity: 0.56;
+  transform: rotate(28deg) scaleX(1.06);
+}
+
+.celestial-star-btn.is-active .diffraction-b {
+  opacity: 0.56;
+  transform: rotate(-32deg) scaleX(1.06);
+}
+
+.celestial-star-btn.is-active .star-dust-mote {
+  opacity: 0.85;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: dustShimmer 3.6s ease-in-out infinite alternate;
+  }
 }
 
 .celestial-star-btn.is-active .star-nucleus {
@@ -725,7 +788,7 @@ body {
     ),
     linear-gradient(175deg, #070b15 0%, #03050b 58%, #050913 100%);
   border-inline-start: 1px solid rgba(226, 232, 240, 0.12);
-  box-shadow: -28px 0 72px rgba(0, 0, 0, 0.82);
+  box-shadow: -12px 0 32px rgba(0, 0, 0, 0.45);
   display: flex;
   flex-direction: column;
   @media (prefers-reduced-motion: no-preference) {
@@ -805,6 +868,16 @@ body {
   @media (prefers-reduced-motion: no-preference) {
     animation: staggerReveal 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
     animation-delay: 0.11s;
+  }
+}
+
+.dossier-lead-desc {
+  margin: 0.45rem 0 0;
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+  @media (prefers-reduced-motion: no-preference) {
+    animation: staggerReveal 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: 0.16s;
   }
 }
 
@@ -1579,6 +1652,17 @@ body {
   50% {
     opacity: 0.95;
     transform: scale(1.04);
+  }
+}
+
+@keyframes dustShimmer {
+  from {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 0.95;
+    transform: scale(1.25);
   }
 }
 

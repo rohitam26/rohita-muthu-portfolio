@@ -239,6 +239,8 @@ export default function StarMap({
                   >
                     <span className="star-scatter" />
                     <span className="star-corona" />
+                    <span className="star-diffraction diffraction-a" />
+                    <span className="star-diffraction diffraction-b" />
                     <span className="star-dust-mote mote-1" />
                     <span className="star-dust-mote mote-2" />
                     <span className="star-dust-mote mote-3" />

@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 // Telescope-inspired astronomical activation overlay:
 // subtle energy trail from central identity -> star core flare ->
 // concentric atmospheric shockwaves -> fine dispersing dust with micro-trails.
+// Uses a pre-rendered flare sprite so the rAF loop performs zero per-frame allocations.
 export default function StarBurstLayer({ burst }) {
   const canvasRef = useRef(null)
 
@@ -37,6 +38,23 @@ export default function StarBurstLayer({ burst }) {
     resize()
     window.addEventListener('resize', resize)
 
+    // Pre-render the radial stellar flare sprite once per burst
+    const spriteSize = 80
+    const flareSprite = document.createElement('canvas')
+    flareSprite.width = spriteSize
+    flareSprite.height = spriteSize
+    const sCtx = flareSprite.getContext('2d')
+    if (sCtx) {
+      const half = spriteSize / 2
+      const flareGrad = sCtx.createRadialGradient(half, half, 0, half, half, half)
+      flareGrad.addColorStop(0, 'rgba(255, 252, 245, 0.92)')
+      flareGrad.addColorStop(0.32, 'rgba(223, 195, 153, 0.42)')
+      flareGrad.addColorStop(0.68, 'rgba(176, 206, 242, 0.14)')
+      flareGrad.addColorStop(1, 'rgba(2, 3, 6, 0)')
+      sCtx.fillStyle = flareGrad
+      sCtx.fillRect(0, 0, spriteSize, spriteSize)
+    }
+
     const isMobile = width < 768
     const particleCount = isMobile ? 16 : 28
     const palette = ['#ffffff', '#f5e4c3', '#dfc399', burst.tint || '#cddff5']
@@ -52,13 +70,19 @@ export default function StarBurstLayer({ burst }) {
         prevY: burst.y,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        spin: (Math.random() - 0.5) * 0.014,
+        cosSpin: Math.cos((Math.random() - 0.5) * 0.014),
+        sinSpin: Math.sin((Math.random() - 0.5) * 0.014),
         radius: 0.45 + Math.random() * 1.1,
         alpha: 0.45 + Math.random() * 0.5,
         drag: 0.955 + Math.random() * 0.015,
         color: palette[i % palette.length],
       }
     })
+
+    const hasTrailOrigin =
+      typeof burst.originX === 'number' && typeof burst.originY === 'number'
+    const trailDx = hasTrailOrigin ? burst.x - burst.originX : 0
+    const trailDy = hasTrailOrigin ? burst.y - burst.originY : 0
 
     const durationMs = 1050
     const startTime = performance.now()
@@ -70,58 +94,50 @@ export default function StarBurstLayer({ burst }) {
       ctx.clearRect(0, 0, width, height)
 
       // 1. Subtle light trail gliding from central portrait toward clicked star
-      if (
-        typeof burst.originX === 'number' &&
-        typeof burst.originY === 'number' &&
-        t < 0.55
-      ) {
+      if (hasTrailOrigin && t < 0.55) {
         const trailProgress = t / 0.55
         const head = Math.min(1, trailProgress * 1.25)
         const tail = Math.max(0, head - 0.42)
+        const tipStart = Math.max(tail, head - 0.14)
         const trailAlpha = Math.sin(trailProgress * Math.PI) * 0.42
 
         if (trailAlpha > 0.01) {
-          const sx = burst.originX + (burst.x - burst.originX) * tail
-          const sy = burst.originY + (burst.y - burst.originY) * tail
-          const ex = burst.originX + (burst.x - burst.originX) * head
-          const ey = burst.originY + (burst.y - burst.originY) * head
-
-          const grad = ctx.createLinearGradient(sx, sy, ex, ey)
-          grad.addColorStop(0, 'rgba(223, 195, 153, 0)')
-          grad.addColorStop(0.65, `rgba(223, 195, 153, ${trailAlpha * 0.7})`)
-          grad.addColorStop(1, `rgba(255, 250, 240, ${trailAlpha})`)
+          ctx.beginPath()
+          ctx.moveTo(burst.originX + trailDx * tail, burst.originY + trailDy * tail)
+          ctx.lineTo(burst.originX + trailDx * head, burst.originY + trailDy * head)
+          ctx.strokeStyle = '#dfc399'
+          ctx.globalAlpha = trailAlpha * 0.55
+          ctx.lineWidth = 1
+          ctx.stroke()
 
           ctx.beginPath()
-          ctx.moveTo(sx, sy)
-          ctx.lineTo(ex, ey)
-          ctx.strokeStyle = grad
-          ctx.lineWidth = 1.15
+          ctx.moveTo(
+            burst.originX + trailDx * tipStart,
+            burst.originY + trailDy * tipStart,
+          )
+          ctx.lineTo(burst.originX + trailDx * head, burst.originY + trailDy * head)
+          ctx.strokeStyle = '#fffaf0'
+          ctx.globalAlpha = trailAlpha
+          ctx.lineWidth = 1.25
           ctx.stroke()
+          ctx.globalAlpha = 1
         }
       }
 
-      // 2. Smooth stellar core flare (peaks early, fades organically)
+      // 2. Smooth stellar core flare using cached offscreen sprite
       if (t < 0.5) {
         const flareT = t / 0.5
         const flareStrength = Math.sin(Math.pow(flareT, 0.7) * Math.PI)
-        const flareRadius = 18 + flareStrength * 16
-        const flare = ctx.createRadialGradient(
-          burst.x,
-          burst.y,
-          0,
-          burst.x,
-          burst.y,
-          flareRadius,
+        const flareRadius = 18 + flareStrength * 18
+        ctx.globalAlpha = flareStrength
+        ctx.drawImage(
+          flareSprite,
+          burst.x - flareRadius,
+          burst.y - flareRadius,
+          flareRadius * 2,
+          flareRadius * 2,
         )
-        flare.addColorStop(0, `rgba(255, 252, 245, ${0.85 * flareStrength})`)
-        flare.addColorStop(0.35, `rgba(223, 195, 153, ${0.38 * flareStrength})`)
-        flare.addColorStop(0.7, `rgba(176, 206, 242, ${0.14 * flareStrength})`)
-        flare.addColorStop(1, 'rgba(2, 3, 6, 0)')
-
-        ctx.fillStyle = flare
-        ctx.beginPath()
-        ctx.arc(burst.x, burst.y, flareRadius, 0, Math.PI * 2)
-        ctx.fill()
+        ctx.globalAlpha = 1
       }
 
       // 3. Soft concentric atmospheric shockwaves
@@ -131,7 +147,8 @@ export default function StarBurstLayer({ burst }) {
       if (primaryAlpha > 0.01) {
         ctx.beginPath()
         ctx.arc(burst.x, burst.y, primaryRadius, 0, Math.PI * 2)
-        ctx.strokeStyle = `rgba(223, 195, 153, ${primaryAlpha})`
+        ctx.strokeStyle = '#dfc399'
+        ctx.globalAlpha = primaryAlpha
         ctx.lineWidth = Math.max(0.35, 1.2 * (1 - t))
         ctx.stroke()
       }
@@ -144,7 +161,8 @@ export default function StarBurstLayer({ burst }) {
         if (secAlpha > 0.01) {
           ctx.beginPath()
           ctx.arc(burst.x, burst.y, secRadius, 0, Math.PI * 2)
-          ctx.strokeStyle = `rgba(184, 212, 244, ${secAlpha})`
+          ctx.strokeStyle = '#b8d4f4'
+          ctx.globalAlpha = secAlpha
           ctx.lineWidth = 0.65
           ctx.stroke()
         }
@@ -157,9 +175,8 @@ export default function StarBurstLayer({ burst }) {
         p.prevX = p.x
         p.prevY = p.y
 
-        // Gentle tangential curve for natural cosmic drift
-        const nextVx = p.vx * Math.cos(p.spin) - p.vy * Math.sin(p.spin)
-        const nextVy = p.vx * Math.sin(p.spin) + p.vy * Math.cos(p.spin)
+        const nextVx = p.vx * p.cosSpin - p.vy * p.sinSpin
+        const nextVy = p.vx * p.sinSpin + p.vy * p.cosSpin
         p.vx = nextVx * p.drag
         p.vy = nextVy * p.drag
         p.x += p.vx
@@ -168,7 +185,6 @@ export default function StarBurstLayer({ burst }) {
         const alpha = p.alpha * dustFade
         if (alpha <= 0.01) continue
 
-        // Faint particle motion trail
         ctx.beginPath()
         ctx.moveTo(p.prevX, p.prevY)
         ctx.lineTo(p.x, p.y)
@@ -177,7 +193,6 @@ export default function StarBurstLayer({ burst }) {
         ctx.lineWidth = p.radius * 1.1
         ctx.stroke()
 
-        // Luminous particle point
         ctx.beginPath()
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2)
         ctx.fillStyle = p.color
