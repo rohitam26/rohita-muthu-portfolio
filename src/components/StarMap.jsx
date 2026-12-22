@@ -23,6 +23,7 @@ export default function StarMap({
   const [ignitingStarId, setIgnitingStarId] = useState(null)
   const [burst, setBurst] = useState(null)
 
+  const stageRef = useRef(null)
   const buttonRefs = useRef([])
   const starOriginRefs = useRef([])
   const coreAnchorRef = useRef(null)
@@ -77,17 +78,25 @@ export default function StarMap({
       return
     }
 
+    const stageEl = stageRef.current
     const starEl = starOriginRefs.current[index]
     const coreEl = coreAnchorRef.current
-    if (starEl) {
+    if (stageEl && starEl) {
+      const stageRect = stageEl.getBoundingClientRect()
+      const scaleX = stageRect.width / Math.max(stageEl.clientWidth, 1)
+      const scaleY = stageRect.height / Math.max(stageEl.clientHeight, 1)
       const rect = starEl.getBoundingClientRect()
       const coreRect = coreEl?.getBoundingClientRect()
       setBurst({
         id: Date.now(),
-        x: rect.left + rect.width / 2,
-        y: rect.top + rect.height / 2,
-        originX: coreRect ? coreRect.left + coreRect.width / 2 : undefined,
-        originY: coreRect ? coreRect.top + coreRect.height * 0.42 : undefined,
+        x: (rect.left + rect.width / 2 - stageRect.left) / scaleX,
+        y: (rect.top + rect.height / 2 - stageRect.top) / scaleY,
+        originX: coreRect
+          ? (coreRect.left + coreRect.width / 2 - stageRect.left) / scaleX
+          : undefined,
+        originY: coreRect
+          ? (coreRect.top + coreRect.height * 0.42 - stageRect.top) / scaleY
+          : undefined,
         tint: star.starTint,
       })
     }
@@ -117,13 +126,14 @@ export default function StarMap({
 
   return (
     <main
+      ref={stageRef}
       className={`celestial-stage ${selectedStarId ? 'is-focused' : ''} ${
         panelOpen ? 'has-panel' : ''
       }`}
       id="universe-main"
       style={stageTransformStyle}
     >
-      {/* Astronomical particle burst, light trail & shockwave on star activation */}
+      {/* Stage-locked particle burst, light trail & shockwave on star activation */}
       <StarBurstLayer burst={burst} />
 
       {/* Subtle astrometric constellation & connecting vector lines */}
@@ -199,7 +209,9 @@ export default function StarMap({
             return (
               <li
                 key={star.id}
-                className="celestial-star-item"
+                className={`celestial-star-item ${
+                  alignLeft ? 'item-label-left' : ''
+                }`}
                 style={{
                   '--star-x': `${star.x}%`,
                   '--star-y': `${star.y}%`,
@@ -229,7 +241,7 @@ export default function StarMap({
                   onFocus={() => setHover(star.id)}
                   onBlur={() => setHover(null)}
                 >
-                  {/* Layered telescope-inspired astronomical star */}
+                  {/* Layered circular telescope-captured astronomical star */}
                   <span
                     ref={(el) => {
                       starOriginRefs.current[index] = el
@@ -238,9 +250,8 @@ export default function StarMap({
                     aria-hidden="true"
                   >
                     <span className="star-scatter" />
+                    <span className="star-bloom" />
                     <span className="star-corona" />
-                    <span className="star-diffraction diffraction-a" />
-                    <span className="star-diffraction diffraction-b" />
                     <span className="star-dust-mote mote-1" />
                     <span className="star-dust-mote mote-2" />
                     <span className="star-dust-mote mote-3" />

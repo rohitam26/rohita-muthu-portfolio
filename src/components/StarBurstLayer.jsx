@@ -21,13 +21,13 @@ export default function StarBurstLayer({ burst }) {
     if (!ctx) return undefined
 
     let rafId = 0
-    let width = window.innerWidth
-    let height = window.innerHeight
+    let width = canvas.parentElement?.clientWidth || window.innerWidth
+    let height = canvas.parentElement?.clientHeight || window.innerHeight
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
 
     const resize = () => {
-      width = window.innerWidth
-      height = window.innerHeight
+      width = canvas.parentElement?.clientWidth || window.innerWidth
+      height = canvas.parentElement?.clientHeight || window.innerHeight
       canvas.width = Math.floor(width * dpr)
       canvas.height = Math.floor(height * dpr)
       canvas.style.width = `${width}px`
@@ -88,7 +88,7 @@ export default function StarBurstLayer({ burst }) {
     const startTime = performance.now()
 
     const render = (now) => {
-      const elapsed = now - startTime
+      const elapsed = Math.max(0, now - startTime)
       const t = Math.min(elapsed / durationMs, 1)
 
       ctx.clearRect(0, 0, width, height)
@@ -142,7 +142,7 @@ export default function StarBurstLayer({ burst }) {
 
       // 3. Soft concentric atmospheric shockwaves
       const primaryEase = 1 - Math.pow(1 - t, 2.7)
-      const primaryRadius = 5 + primaryEase * 76
+      const primaryRadius = Math.max(1, 5 + primaryEase * 76)
       const primaryAlpha = Math.max(0, 0.44 * Math.pow(1 - t, 1.35))
       if (primaryAlpha > 0.01) {
         ctx.beginPath()
@@ -156,7 +156,7 @@ export default function StarBurstLayer({ burst }) {
       if (t > 0.08) {
         const secT = (t - 0.08) / 0.92
         const secEase = 1 - Math.pow(1 - secT, 2.4)
-        const secRadius = 4 + secEase * 52
+        const secRadius = Math.max(1, 4 + secEase * 52)
         const secAlpha = Math.max(0, 0.24 * Math.pow(1 - secT, 1.5))
         if (secAlpha > 0.01) {
           ctx.beginPath()
