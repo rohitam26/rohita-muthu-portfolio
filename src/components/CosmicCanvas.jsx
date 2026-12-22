@@ -12,11 +12,16 @@ function createRng(seed) {
 
 // NASA / JWST-inspired astronomical environment:
 // offscreen pre-rendered deep-field backdrop (nebula dust clouds, dark lanes,
-// spiral & elliptical galaxies) + multi-depth blackbody starfield + pointer parallax.
-export default function CosmicCanvas({ isPaused = false }) {
+// spiral & elliptical galaxies) + multi-depth blackbody starfield + parallax slew.
+export default function CosmicCanvas({ focusTarget = null, isPaused = false }) {
   const canvasRef = useRef(null)
+  const focusRef = useRef(focusTarget)
   const pausedRef = useRef(isPaused)
   const syncLoopRef = useRef(null)
+
+  useEffect(() => {
+    focusRef.current = focusTarget
+  }, [focusTarget])
 
   useEffect(() => {
     pausedRef.current = isPaused
@@ -47,6 +52,9 @@ export default function CosmicCanvas({ isPaused = false }) {
       targetPanY: 0,
       panX: 0,
       panY: 0,
+      focusPanX: 0,
+      focusPanY: 0,
+      zoom: 1,
     }
 
     let stars = []
@@ -314,31 +322,19 @@ export default function CosmicCanvas({ isPaused = false }) {
       camera.targetPanY = 0
     }
 
-    const drawDiffractionStar = (x, y, radius, spikeLen, alpha, color) => {
-      const halo = ctx.createRadialGradient(x, y, 0, x, y, spikeLen * 0.8)
-      halo.addColorStop(0, `rgba(255, 252, 246, ${alpha * 0.5})`)
-      halo.addColorStop(0.35, `rgba(202, 220, 245, ${alpha * 0.14})`)
+    const drawDiffractionStar = (x, y, radius, haloSize, alpha, color) => {
+      const outerRadius = haloSize * 0.65
+      const halo = ctx.createRadialGradient(x, y, 0, x, y, outerRadius)
+      halo.addColorStop(0, `rgba(255, 252, 246, ${alpha * 0.45})`)
+      halo.addColorStop(0.28, color)
+      halo.addColorStop(0.55, `rgba(202, 220, 245, ${alpha * 0.1})`)
       halo.addColorStop(1, 'rgba(2, 3, 6, 0)')
+      ctx.save()
+      ctx.globalAlpha = Math.min(1, alpha * 0.72)
       ctx.fillStyle = halo
       ctx.beginPath()
-      ctx.arc(x, y, spikeLen * 0.8, 0, Math.PI * 2)
+      ctx.arc(x, y, outerRadius, 0, Math.PI * 2)
       ctx.fill()
-
-      ctx.save()
-      ctx.translate(x, y)
-      ctx.strokeStyle = color
-      ctx.lineWidth = 0.6
-      ctx.globalAlpha = alpha * 0.52
-
-      for (let i = 0; i < 3; i += 1) {
-        const angle = (i * Math.PI) / 3 + Math.PI / 6
-        const dx = Math.cos(angle) * spikeLen
-        const dy = Math.sin(angle) * spikeLen
-        ctx.beginPath()
-        ctx.moveTo(-dx, -dy)
-        ctx.lineTo(dx, dy)
-        ctx.stroke()
-      }
       ctx.restore()
 
       ctx.beginPath()
@@ -355,11 +351,26 @@ export default function CosmicCanvas({ isPaused = false }) {
       camera.panX += (camera.targetPanX - camera.panX) * 0.045
       camera.panY += (camera.targetPanY - camera.panY) * 0.045
 
+      const target = focusRef.current
+      const targetFocusX = target ? (target.x - 50) * -1.4 : 0
+      const targetFocusY = target ? (target.y - 50) * -1.1 : 0
+      const targetZoom = target ? 1.12 : 1
+
+      camera.focusPanX += (targetFocusX - camera.focusPanX) * 0.055
+      camera.focusPanY += (targetFocusY - camera.focusPanY) * 0.055
+      camera.zoom += (targetZoom - camera.zoom) * 0.055
+
       // Blit pre-rendered deep-field nebulae & distant galaxies with subtle parallax
       const margin = 120
-      const bgOffsetX = -margin + camera.panX * 12
-      const bgOffsetY = -margin + camera.panY * 10
+      const bgOffsetX = -margin + camera.panX * 12 + camera.focusPanX * 0.35
+      const bgOffsetY = -margin + camera.panY * 10 + camera.focusPanY * 0.35
 
+      ctx.save()
+      if (camera.zoom !== 1) {
+        ctx.translate(width * 0.5, height * 0.5)
+        ctx.scale(camera.zoom, camera.zoom)
+        ctx.translate(-width * 0.5, -height * 0.5)
+      }
       ctx.drawImage(
         backdropCanvas,
         bgOffsetX,
@@ -367,14 +378,23 @@ export default function CosmicCanvas({ isPaused = false }) {
         width + margin * 2,
         height + margin * 2,
       )
+      ctx.restore()
+
+      const centerX = width * 0.5
+      const centerY = height * 0.5
 
       // Multi-depth starfield
       for (let i = 0; i < stars.length; i += 1) {
         const s = stars[i]
-        const ox = camera.panX * 26 * s.depth
-        const oy = camera.panY * 22 * s.depth
-        const sx = (s.x + ox + width * 2) % width
-        const sy = (s.y + oy + height * 2) % height
+        const ox = (camera.panX * 26 + camera.focusPanX) * s.depth
+        const oy = (camera.panY * 22 + camera.focusPanY) * s.depth
+        let sx = (s.x + ox + width * 2) % width
+        let sy = (s.y + oy + height * 2) % height
+
+        if (camera.zoom !== 1) {
+          sx = centerX + (sx - centerX) * camera.zoom
+          sy = centerY + (sy - centerY) * camera.zoom
+        }
 
         const scintillation = prefersReducedMotion
           ? 1
@@ -391,10 +411,15 @@ export default function CosmicCanvas({ isPaused = false }) {
       // Selected bright foreground diffraction stars
       for (let i = 0; i < brightStars.length; i += 1) {
         const bs = brightStars[i]
-        const ox = camera.panX * 30 * bs.depth
-        const oy = camera.panY * 24 * bs.depth
-        const sx = (bs.x + ox + width * 2) % width
-        const sy = (bs.y + oy + height * 2) % height
+        const ox = (camera.panX * 30 + camera.focusPanX) * bs.depth
+        const oy = (camera.panY * 24 + camera.focusPanY) * bs.depth
+        let sx = (bs.x + ox + width * 2) % width
+        let sy = (bs.y + oy + height * 2) % height
+
+        if (camera.zoom !== 1) {
+          sx = centerX + (sx - centerX) * camera.zoom
+          sy = centerY + (sy - centerY) * camera.zoom
+        }
 
         drawDiffractionStar(sx, sy, bs.radius, bs.spikeLen, bs.alpha, bs.color)
       }

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { DESTINATIONS } from '../data/universeData.js'
+import { STARS } from '../data/universeData.js'
 import { AboutPanel, EducationPanel } from './panels/AboutEducationPanels.jsx'
 import AchievementsPanel from './panels/AchievementsPanel.jsx'
 import ContactPanel from './panels/ContactPanel.jsx'
@@ -7,8 +7,8 @@ import ExperiencePanel from './panels/ExperiencePanel.jsx'
 import ProjectsPanel from './panels/ProjectsPanel.jsx'
 import SkillsPanel from './panels/SkillsPanel.jsx'
 
-function PanelContent({ sectionId }) {
-  switch (sectionId) {
+function PanelContent({ starId }) {
+  switch (starId) {
     case 'about':
       return <AboutPanel />
     case 'education':
@@ -29,17 +29,17 @@ function PanelContent({ sectionId }) {
 }
 
 export default function SectionPanel({
-  activeSectionId,
+  activeStarId,
   isOpen,
   onClose,
-  onSelectSection,
+  onSelectStar,
 }) {
   const [isClosing, setIsClosing] = useState(false)
   const closeButtonRef = useRef(null)
   const closeTimerRef = useRef(null)
 
-  const activeIndex = DESTINATIONS.findIndex((s) => s.id === activeSectionId)
-  const activeSection = activeIndex >= 0 ? DESTINATIONS[activeIndex] : null
+  const activeIndex = STARS.findIndex((s) => s.id === activeStarId)
+  const activeStar = activeIndex >= 0 ? STARS[activeIndex] : null
 
   const triggerClose = useCallback(() => {
     if (isClosing) return
@@ -69,11 +69,11 @@ export default function SectionPanel({
   }, [])
 
   useEffect(() => {
-    if (!isOpen || !activeSection) return undefined
+    if (!isOpen || !activeStar) return undefined
 
     closeButtonRef.current?.focus()
 
-    // Lock background scrolling while the content panel is open
+    // Lock background scrolling while the observatory dossier is open
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
 
@@ -88,13 +88,12 @@ export default function SectionPanel({
       document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', handleKeyDown)
     }
-  }, [isOpen, activeSection, triggerClose])
+  }, [isOpen, activeStar, triggerClose])
 
-  if (!isOpen || !activeSection) return null
+  if (!isOpen || !activeStar) return null
 
-  const prevSection =
-    DESTINATIONS[(activeIndex - 1 + DESTINATIONS.length) % DESTINATIONS.length]
-  const nextSection = DESTINATIONS[(activeIndex + 1) % DESTINATIONS.length]
+  const prevStar = STARS[(activeIndex - 1 + STARS.length) % STARS.length]
+  const nextStar = STARS[(activeIndex + 1) % STARS.length]
 
   return (
     <div
@@ -114,29 +113,30 @@ export default function SectionPanel({
         <header className="dossier-header">
           <div className="dossier-meta-block">
             <p className="dossier-catalog">
-              {activeSection.code} / 0{DESTINATIONS.length} •{' '}
-              {activeSection.catalog}
+              {activeStar.code} / 0{STARS.length} • {activeStar.catalog} •{' '}
+              {activeStar.coords}
             </p>
             <h2 id="dossier-heading" className="dossier-title">
-              {activeSection.label}
+              {activeStar.label}
             </h2>
-            <p className="dossier-lead-desc">{activeSection.description}</p>
+            <p className="dossier-lead-desc">{activeStar.description}</p>
 
+            {/* Subtle celestial destination sequence indicator */}
             <nav
               className="dossier-step-dots"
-              aria-label="Section sequence"
+              aria-label="Destination sequence"
             >
-              {DESTINATIONS.map((section) => {
-                const isCurrent = section.id === activeSection.id
+              {STARS.map((star) => {
+                const isCurrent = star.id === activeStar.id
                 return (
                   <button
-                    key={section.id}
+                    key={star.id}
                     type="button"
                     className={`step-dot-btn ${isCurrent ? 'is-current' : ''}`}
-                    onClick={() => onSelectSection(section.id)}
-                    aria-label={`${section.code} ${section.label}`}
+                    onClick={() => onSelectStar(star.id)}
+                    aria-label={`${star.code} ${star.label}`}
                     aria-current={isCurrent ? 'step' : undefined}
-                    title={`${section.code} ${section.label}`}
+                    title={`${star.code} ${star.label}`}
                   >
                     <span className="step-dot-core" aria-hidden="true" />
                   </button>
@@ -150,23 +150,23 @@ export default function SectionPanel({
             type="button"
             className="dossier-close-btn"
             onClick={triggerClose}
-            aria-label="Close panel"
+            aria-label="Close and return to universe"
           >
             <span aria-hidden="true">×</span> Close
           </button>
         </header>
 
-        <div key={activeSection.id} className="dossier-body">
-          <PanelContent sectionId={activeSection.id} />
+        <div key={activeStar.id} className="dossier-body">
+          <PanelContent starId={activeStar.id} />
         </div>
 
         <footer className="dossier-footer">
           <button
             type="button"
             className="dossier-step-btn"
-            onClick={() => onSelectSection(prevSection.id)}
+            onClick={() => onSelectStar(prevStar.id)}
           >
-            ← {prevSection.code} {prevSection.label}
+            ← {prevStar.code} {prevStar.label}
           </button>
 
           <button
@@ -174,15 +174,15 @@ export default function SectionPanel({
             className="dossier-return-btn"
             onClick={triggerClose}
           >
-            Close Panel
+            Return to Universe
           </button>
 
           <button
             type="button"
             className="dossier-step-btn"
-            onClick={() => onSelectSection(nextSection.id)}
+            onClick={() => onSelectStar(nextStar.id)}
           >
-            {nextSection.code} {nextSection.label} →
+            {nextStar.code} {nextStar.label} →
           </button>
         </footer>
       </section>
